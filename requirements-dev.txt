@@ -1,0 +1,7 @@
+Django==5.2.20
+ruff==0.17.8
+mypy==2.5.0
+coverage==7.18.1
+Markdown==3.11.5
+build>=1.2,<2
+playwright>=1.50,<2

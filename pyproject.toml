@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowroom"
+version = "0.1.0a1"
+description = "Composable Python workflows with durable approvals, timers and recovery."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+django = ["Django>=5.2"]
+postgres = ["psycopg[binary]>=3.2,<4"]
+
+[project.scripts]
+flowroom = "flowroom.cli:main"
+
+[tool.setuptools]
+packages = ["flowroom","flowroom.migrations","flowroom.management","flowroom.management.commands"]
+
+[tool.setuptools.package-data]
+flowroom = ["studio.html","py.typed"]
+
+[tool.setuptools.data-files]
+"share/doc/flowroom" = ["flowroom-handbook.html"]
+
+[project.urls]
+Repository = "https://github.com/vvangelovski/flowroom"
+Issues = "https://github.com/vvangelovski/flowroom/issues"

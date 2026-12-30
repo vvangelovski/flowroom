@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flowroom · Workflow studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#162e42;font:15px/1.5 system-ui}nav{background:#152d43;color:white;padding:18px 5%;font-size:20px}nav span{color:#8be5be;margin-left:14px;font-size:14px}main{width:min(1240px,92%);margin:30px auto}header,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{margin-bottom:18px}h1{font-size:27px;margin:0 auto 0 0;letter-spacing:-.8px}h2{font-size:16px;margin:0 0 12px}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #cad6df;border-radius:7px;background:white;padding:7px 11px}button{cursor:pointer;font-weight:600}button:hover,button:focus-visible,.chosen{background:#e2f5f2;border-color:#13816e}.primary{color:white;background:#116452}.primary:hover,.primary:focus-visible{background:#134f48}.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}section{background:white;border:1px solid #dce3eb;padding:20px;border-radius:12px;min-width:0;margin-bottom:15px}small{font-size:13px;color:#52677b}#nodes{display:grid;gap:7px;margin-top:14px}#nodes button{text-align:left;display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:center;overflow-wrap:anywhere;padding:11px}#nodes span{font-weight:400;font-size:14px}#nodes .active{box-shadow:inset 5px 0 #118265;background:#eaf9f2}#error{color:#a22943;font-weight:600;overflow-wrap:anywhere}#actions button{font-size:14px}textarea,pre{font:13px/1.5 monospace;width:100%;white-space:pre-wrap;overflow-wrap:anywhere}textarea{min-height:130px;margin-bottom:10px}input{width:100%;margin-bottom:8px}summary{cursor:pointer;font-weight:600;margin-bottom:12px}#status{color:#096453;font-weight:700}#trail{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}label{display:block;font-size:14px}label select{margin:3px 0 10px 8px;max-width:70%}@media(max-width:760px){.layout{display:block}h1{width:100%}section{padding:14px}nav{font-size:17px}}
+#canvas{position:relative;overflow:auto;background:radial-gradient(#c2d3df 1px,transparent 1px) 0 0/18px 18px #f4f8fb;border:1px solid #dce4eb;border-radius:10px;max-height:475px;margin:12px 0}#paper{position:relative}#paper button{position:absolute;width:144px;height:65px;border-radius:10px;box-shadow:0 2px 5px #15354b16;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#paper .hot{background:#10634f;color:white}#paper .hot small{color:#e0fff5}#paper .picked{outline:3px solid #c27126}#paper small{display:block}#paper svg{position:absolute;inset:0}#canvas:focus{outline:2px solid #116452}#diff{white-space:pre-wrap;overflow-wrap:anywhere}#import{max-width:100%}#nodes:empty{display:none}#trail button{font-size:12px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#source{min-height:240px}
+
+body.dark{filter:invert(90%) hue-rotate(180deg);background:#17191c}body.dark main{background:#eff5fa;padding:14px}
+#paper button{cursor:grab;transition:background-color .25s}#paper button:focus-visible,button:focus-visible{outline:3px solid #cb6400}
+#review{max-height:240px;overflow:auto}#bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:12px 0}#bar input{width:130px}
+#bar output{font-weight:600}#nested{max-width:100%}#paper button.playing{box-shadow:0 0 0 4px #df841f;background:#fee4c8;color:#382211}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.kit{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:10px 0}.kit input{max-width:100%}#workbench{padding:12px;border:1px solid #aac2cf;border-radius:10px;background:white;margin:10px 0}#issues button{margin:4px}#issues p{overflow-wrap:anywhere}#paper button.fragment{outline:3px dashed #977027}
+#versions{margin:1rem 0}#versions article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}#versions pre{max-height:16em;white-space:pre-wrap;overflow-wrap:anywhere}#versions article>div{min-width:0;border-left:4px solid #bd683c;padding-left:12px}#versions article>div+div{border-color:#218574}</style>
+<nav><b>Flowroom</b><span>Workflow studio · local</span></nav>
+<main><header><h1>Design and simulate</h1><select id="domain" aria-label="Example"><option value="maintenance">Maintenance</option><option value="procurement">Procurement</option></select><button id="reset">Restart</button><button id="save" class="primary">Export scenario</button></header>
+<div id="bar"><button id="mode">Light / dark</button><button id="layout">Auto layout</button><button id="svg">Export SVG</button><button id="pin">Pin version</button><button id="compare">Compare versions</button><button id="play">Replay</button><button id="step">Step</button><input id="break" aria-label="Breakpoint path" placeholder="Break at path"><output id="counter" aria-live="polite"></output></div>
+<details id="workbench"><summary>Inspect and reuse</summary>
+<div class="kit"><label>Required tasks <input id="needed" placeholder="panel, sign"></label><button id="verify">Verify</button><button id="audit">Analyze</button><button id="heat">Visit counts</button><button id="ops">Live summary</button>
+<label>Pause on fact <input id="condition" placeholder="high=true"></label></div>
+<div class="kit"><label>Fragment nodes <input id="selection" placeholder="Shift-click on the map"></label><button id="copy">Copy fragment</button><label>Prefix <input id="prefix" value="copy_"></label><button id="paste">Paste into JSON</button></div>
+<small>Paste stages a draft in Scenario JSON. Connect the new entry, then load to validate.</small>
+<div id="issues"></div></details>
+<section id="versions" hidden aria-label="Changed stages"></section><pre id="review" role="status" hidden></pre><p id="error" role="alert"></p>
+<div class="layout"><section><h2>Workflow map</h2><small>Drag nodes or move with Alt + arrows. Select a node to edit routes. Green shows the current work.</small><div class="controls"><button id="undo">Undo edit</button><button id="redo">Redo edit</button><button id="bpmn">Export BPMN</button></div><div id="canvas" tabindex="0" aria-label="Scrollable workflow graph"><div id="paper"></div></div><p id="diff" role="status"></p><details><summary>Accessible route list</summary><div id="nodes"></div></details><hr><label>Import BPMN or scenario<input type="file" id="import" accept=".xml,.bpmn,.json"></label><small>Import replaces your draft. Export a copy first.</small></section>
+<div><section><h2>Test a case</h2><label>Starting facts<input id="facts" value='{"high":true}'></label><div id="status" role="status"></div><div id="trail"></div><div id="actions" class="actions"></div><details><summary>Current snapshot</summary><pre id="state"></pre></details></section>
+<section><h2 id="heading">Node</h2><div id="nested"></div><div id="routes"></div><textarea aria-label="Node definition" id="node"></textarea><button id="apply">Apply and restart</button></section>
+<section><details><summary>Scenario JSON</summary><textarea id="source" aria-label="Scenario JSON"></textarea><button id="load">Validate and replay</button></details><small>Edits stay in memory. Callbacks and external work are simulated.</small></section></div></div></main>
+<script>
+const $=id=>document.getElementById(id),pretty=x=>JSON.stringify(x,null,2);
+const make=(tag,text,p)=>{let el=document.createElement(tag);el.textContent=text;p.append(el);return el};
+let model,trace,selected,seq=0;
+const undo=[],redo=[],offsets=new Map();let pinned,frame=-1,playing;
+function stop(){clearInterval(playing);playing=null;$('play').textContent='Replay'}
+function advance(){
+ if(frame>=trace.length-1)frame=-1;
+ let item=trace[++frame],paths=Object.keys(item.active);
+ for(let b of document.querySelectorAll('#paper button'))b.classList.toggle('playing',paths.some(p=>p.split('/')[0]===b.dataset.key));
+ $('counter').textContent='Revision '+item.revision+' · '+(paths.join(' / ')||item.status);
+ let rule=$('condition').value.trim(),eq=rule.indexOf('=');if((eq>0&&JSON.stringify(item.facts[rule.slice(0,eq)])===rule.slice(eq+1))||paths.includes($('break').value.trim()))stop()
+}
+$('play').onclick=()=>{if(playing)return stop();playing=setInterval(advance,750);$('play').textContent='Pause';advance()};
+$('step').onclick=()=>{stop();advance()};
+$('mode').onclick=()=>document.body.classList.toggle('dark');
+$('layout').onclick=()=>{offsets.clear();graph()};
+function review(text){$('review').hidden=false;$('review').textContent=text}
+$('pin').onclick=()=>{pinned=structuredClone(model);review('Pinned '+pinned.flow.name+' v'+pinned.flow.version+' at revision '+trace.length)};
+$('compare').onclick=()=>attempt(async()=>{
+ if(!pinned)throw Error('Pin a version before comparing');
+ let result=await exchange('/compare',{before:pinned,after:model.flow});
+ let box=$('versions');box.replaceChildren();box.hidden=false;
+ make('strong',result.stages.length+' changed stages',box);
+ for(let stage of result.stages){
+   make('h3',stage.path,box);
+   let grid=make('article','',box);
+   for(let key of ['before','after']){
+     let cell=make('div','',grid);
+     make('b',key==='before'?'Pinned':'Current',cell);
+     make('pre',stage[key]?pretty(stage[key]):'Absent',cell)
+   }
+ }
+ delete result.stages;
+ review(pretty(result))
+});
+$('svg').onclick=()=>{
+ let svg=$('paper').querySelector('svg').cloneNode(true);
+ function add(tag,attrs,text){let item=document.createElementNS(svg.namespaceURI,tag);for(let [k,v] of Object.entries(attrs))item.setAttribute(k,v);if(text)item.textContent=text;svg.append(item)}
+ for(let b of $('paper').querySelectorAll('button')){
+ let x=b.offsetLeft,y=b.offsetTop;
+ add('rect',{x,y,width:144,height:64,rx:9,stroke:'#39576a',fill:b.classList.contains('hot')?'#acf4cf':'white'});
+ add('text',{x:x+72,y:y+36,'text-anchor':'middle','font-family':'sans-serif','font-size':13},b.dataset.key)
+ }
+ let a=document.createElement('a');a.download='workflow.svg';a.href=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+
+function graph(){
+ const board=$('paper');board.replaceChildren();const nodes=model.flow.nodes,active=trace.at(-1).active;
+ let ranks=new Map([[model.flow.start,0]]),todo=[model.flow.start],links=[];
+ for(const key of todo){let item=nodes[key];for(const [rel,dest] of [...ports.map(r=>[r,item[r]]),...Object.entries(item.routes||{})]){
+if(!dest)continue;
+ if(!ranks.has(dest)){ranks.set(dest,ranks.get(key)+1);todo.push(dest)}
+ links.push([key,dest,rel])}}
+ const rows=[],pos=new Map();
+ for(const [key,depth] of ranks){let row=rows[depth]??= [];row.push(key)}
+ const width=Math.max(350,Math.max(...rows.map(r=>r.length))*178+70),height=rows.length*118+28;
+ board.style.width=width+'px';board.style.height=height+'px';
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');board.append(svg);svg.setAttribute('width',width);svg.setAttribute('height',height);
+ function shape(type,attrs){let child=document.createElementNS(svg.namespaceURI,type);for(let [k,v] of Object.entries(attrs))child.setAttribute(k,v);svg.append(child);return child}
+ rows.forEach((row,i)=>row.forEach((key,j)=>pos.set(key,[width/2+(j-(row.length-1)/2)*178,50+i*118])));
+ function move(key,x,y){offsets.set(key,[Math.max(76,Math.min(width-76,x)),Math.max(40,Math.min(height-40,y))]);graph();[...board.querySelectorAll('button')].find(b=>b.dataset.key===key)?.focus()}
+ for(let [key,v] of offsets)if(pos.has(key))pos.set(key,v);
+ board.ondragover=e=>e.preventDefault();
+ board.ondrop=e=>{e.preventDefault();let k=e.dataTransfer.getData('text/plain');if(pos.has(k)){let box=board.getBoundingClientRect();move(k,e.clientX-box.left,e.clientY-box.top)}};
+ for(const [key,target,port] of links){let [x,y]=pos.get(key),[a,b]=pos.get(target),down=b>y,side=x>width/2?width-13:13;
+ let line=down?'M'+x+' '+(y+32)+' V'+(y+55)+' H'+a+' V'+(b-39):'M'+x+' '+(y+32)+' V'+(y+53)+' H'+side+' V'+(b-49)+' H'+a+' V'+(b-39);
+ let ink=port==='expired'?'#b55528':'#5c7b94';
+ shape('path',{d:line,fill:'none',stroke:ink,'stroke-width':2,'stroke-dasharray':port==='expired'?'5 3':'none'});
+ shape('polygon',{points:(a-5)+','+(b-40)+' '+(a+5)+','+(b-40)+' '+a+','+(b-32),fill:ink});
+ if(port!=='then'){let tx=down?(x+a)/2:side+28;shape('text',{x:tx,y:y+49,fill:ink,'text-anchor':'middle','font-size':12}).textContent=port}
+ }
+ for(const [key,[x,y]] of pos){
+ const n=nodes[key],btn=make('button',key,board);btn.style.left=x-72+'px';btn.style.top=y-32+'px';btn.title=key;btn.dataset.key=key;
+ make('small',n.kind+(n.seats?' · '+n.need+' of '+n.seats.length:''),btn);
+ if(Object.keys(active).some(p=>p.split('/')[0]===key))btn.classList.add('hot');
+ btn.draggable=true;btn.ondragstart=e=>e.dataTransfer.setData('text/plain',key);
+ btn.onkeydown=e=>{if(!e.altKey||!e.key.startsWith('Arrow'))return;e.preventDefault();move(key,x+(e.key==='ArrowLeft'?-15:e.key==='ArrowRight'?15:0),y+(e.key==='ArrowUp'?-15:e.key==='ArrowDown'?15:0))};
+ btn.onclick=e=>{if(!e.shiftKey)return edit(key);let items=new Set(split('selection'));if(items.has(key))items.delete(key);else items.add(key);$('selection').value=[...items].join(', ');btn.classList.toggle('fragment',items.has(key))}}
+ $('undo').disabled=!undo.length;$('redo').disabled=!redo.length
+}
+async function change(x,history=true){
+ let prev=model;await run(x);
+ if(model===x&&history){undo.push(prev);if(undo.length>40)undo.shift();redo.length=0;graph();edit(selected)}
+}
+async function restore(from,to){if(!from.length)return;const prev=model;await run(from.at(-1));to.push(prev);from.pop();draw()}
+$('undo').onclick=()=>attempt(()=>restore(undo,redo));$('redo').onclick=()=>attempt(()=>restore(redo,undo));
+async function exchange(path,body){let r=await(await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json();if(r.error!==undefined)throw Error(r.error);return r}
+$('bpmn').onclick=()=>attempt(async()=>{let r=await exchange('/bpmn',model.flow);let a=document.createElement('a');a.download='process.bpmn';a.href=URL.createObjectURL(new Blob([r.xml],{type:'application/xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$('import').onchange=()=>attempt(async()=>{let file=$('import').files[0];if(!file)return;let text=await file.text();$('import').value='';let x=text.trim().startsWith('<')?{flow:await exchange('/import',{xml:text}),facts:JSON.parse($('facts').value),steps:[]}:JSON.parse(text);await change(x)});
+
+function browse(n,path){
+ for(const [branch,child] of Object.entries(n.branches||{})){
+ let group=make('details','',$('nested'));make('summary',path+' / '+branch,group);
+ for(let [name,item] of Object.entries(child.nodes)){
+ let key=path+'/'+branch+'/'+name;
+ make('button',name+' · '+item.kind,group).onclick=()=>{selected=key;$('heading').textContent='Edit '+key;$('node').value=pretty(item);$('routes').replaceChildren();review(key+'\n'+pretty(item))};browse(item,key)
+ }}}
+function edit(k){selected=k;document.querySelectorAll('#paper button').forEach(b=>b.classList.toggle('picked',b.dataset.key===k));let n=model.flow.nodes[k];$('heading').textContent='Edit '+k;$('node').value=pretty(n);$('routes').replaceChildren();$('nested').replaceChildren();browse(n,k);
+for(let a of ['then','yes','no','expired'])if(n[a]){let l=make('label',a,$('routes')),s=make('select','',l);for(let dest of Object.keys(model.flow.nodes))make('option',dest,s);s.value=n[a];s.onchange=()=>attempt(()=>{let x=JSON.parse($('node').value);x[a]=s.value;$('node').value=pretty(x)})}}
+async function run(x){let token=++seq;let r=await(await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)})).json();if(seq!==token)return;if(r.error!==undefined)throw Error(r.error);model=x;trace=r.trace;$('source').value=pretty(x);$('facts').value=JSON.stringify(x.facts);$('error').textContent='';draw()}
+async function attempt(fn){try{await fn()}catch(e){$('error').textContent=e.message}}
+function draw(){stop();frame=-1;$('counter').textContent='';
+graph();let s=trace.at(-1);let prev=trace.at(-2);
+$('diff').textContent=prev?'Previous · '+Object.keys(prev.active).join(', ')+' → '+(Object.keys(s.active).join(', ')||s.status):'Start · '+model.flow.start;
+$('status').textContent=s.status+' · revision '+s.revision+' · '+s.clock+' s';$('state').textContent=pretty(s);for(let k of ['nodes','actions','trail'])$(k).replaceChildren();
+trace.forEach((v,i)=>{let b=make('button',i?i+' '+model.steps[i-1].action:'Start',$('trail'));b.onclick=()=>attempt(()=>run({...model,steps:model.steps.slice(0,i)}))});
+for(let [key,n] of Object.entries(model.flow.nodes)){let b=make('button','',$('nodes'));make('b',key,b);make('span',n.kind+(n.seats?' · '+n.need+' of '+n.seats.length:'')+' → '+['then','yes','no','expired'].filter(k=>n[k]).map(k=>n[k]).join(' / '),b);b.onclick=()=>edit(key);if(Object.keys(s.active).some(p=>p.split('/')[0]===key))b.className='active'}
+function act(title,action,path,args={},now=s.clock){make('button',title,$('actions')).onclick=()=>attempt(()=>run({...model,steps:[...model.steps,{action,now,path,...args}]}))}
+for(let [p,t] of Object.entries(s.active)){
+ if(t.kind==='task')for(let seat of t.seats){if(!Object.hasOwn(t.votes,seat))act('Vote · '+seat,'vote',p,{seat,actor:seat})}
+ if(t.kind==='events')for(let event of Object.keys(t.routes))act(event,'signal',p,{event,token:t.token});
+ if(t.kind==='wait')for(let value of [true,false])act(t.event+' · '+value,'signal',p,{event:t.event,token:t.token,value})
+ if(t.due!=null&&t.kind!=='effect')act('Advance to '+t.due+' s','tick','',{},Math.max(s.clock,t.due))
+ if(t.kind==='effect'){let token=t.token;if(t.blocked)act('Retry','retry',p,{token,reason:'operator'});else if(t.lease){for(let route of ['error','escalation'])if(model.flow.nodes[p]?.[route])act('Throw '+route,'throw',p,{route,token,lease:t.lease});for(let a of ['ack','fail'])act(a+' · '+t.name,a,p,{token,lease:t.lease})}else act('Claim · '+t.name,'claim',p,{token,seconds:60},Math.max(s.clock,t.due))}
+}
+if(s.status==='running')act('Cancel','cancel','',{reason:'simulation'});
+edit(Object.hasOwn(model.flow.nodes,selected)?selected:model.flow.start)
+}
+$('domain').onchange=()=>attempt(async()=>{selected=null;offsets.clear();undo.length=redo.length=0;await run({flow:await(await fetch('/'+$('domain').value)).json(),facts:{high:true},steps:[]})});
+$('reset').onclick=()=>attempt(()=>run({...model,facts:JSON.parse($('facts').value),steps:[]}));
+$('apply').onclick=()=>attempt(()=>{let x=structuredClone(model);let parts=selected.split('/'),scope=x.flow;while(parts.length>1)scope=scope.nodes[parts.shift()].branches[parts.shift()];scope.nodes[parts[0]]=JSON.parse($('node').value);x.steps=[];return change(x)});
+$('load').onclick=()=>attempt(()=>change(JSON.parse($('source').value)));
+$('save').onclick=()=>{let a=document.createElement('a');a.download='scenario.json';a.href=URL.createObjectURL(new Blob([pretty(model)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const ports=['then','yes','no','expired','error','escalation'],split=id=>$(id).value.split(/[ ,]+/).filter(Boolean);
+let fragment;
+$('copy').onclick=()=>attempt(()=>{let ids=split('selection');if(!ids.length||ids.some(k=>!Object.hasOwn(model.flow.nodes,k)))throw Error('Select existing nodes');fragment=structuredClone(Object.fromEntries(ids.map(k=>[k,model.flow.nodes[k]])));review('Copied '+ids.join(', '))});
+$('paste').onclick=()=>attempt(()=>{let draft=structuredClone(model),prefix=$('prefix').value;
+for(let [k,v] of Object.entries(structuredClone(fragment))){if(!/^[a-zA-Z_]\w*$/.test(prefix)||Object.hasOwn(draft.flow.nodes,prefix+k))throw Error('Choose a unique identifier prefix');
+for(let port of ports)if(v[port]&&Object.hasOwn(fragment,v[port]))v[port]=prefix+v[port];
+for(let [e,dest] of Object.entries(v.routes||{}))if(Object.hasOwn(fragment,dest))v.routes[e]=prefix+dest;
+draft.flow.nodes[prefix+k]=v}
+draft.steps=[];$('source').value=pretty(draft);$('source').closest('details').open=true;$('source').focus()});
+$('verify').onclick=()=>attempt(async()=>{
+ let report=await exchange('/verify',{...model,required:split('needed')}),box=$('issues');box.replaceChildren();
+ make('strong',report.states+' states · current inputs',box);
+ for(let v of report.results){
+ let row=make('p',[v.rule.path||v.rule.kind,v.status,v.reason].join(' · '),box);
+ if(v.scenario)make('button','Replay witness',row).onclick=()=>attempt(()=>change(v.scenario))}
+ if(report.tests.length)make('button','Export tests',box).onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report.tests.map((t,i)=>t.replace('def test_', 'def test_'+i+'_')).join('\n')]));a.download='test_workflow.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+});
+$('audit').onclick=()=>attempt(async()=>{let report=await exchange('/audit',{...model,required:split('needed')}),box=$('issues');box.replaceChildren();make('p',report.states+' states · '+report.completed+' completed'+(report.truncated?' · limit reached':''),box);
+for(let f of report.findings){let row=make('p',f.code+' · '+f.path+' · '+f.message+' ',box);if(f.scenario&&f.evidence==='observed')make('button','Replay case',row).onclick=()=>attempt(()=>change(f.scenario))}});
+$('heat').onclick=()=>{for(let b of document.querySelectorAll('#paper button')){let n=trace.filter(v=>Object.keys(v.active).some(p=>p.split('/')[0]===b.dataset.key)).length;b.style.boxShadow='inset 0 -6px rgba(220,95,0,'+Math.min(1,n/4)+')';b.querySelector('small').textContent=model.flow.nodes[b.dataset.key].kind+' · '+n+' frames'}};
+$('ops').onclick=()=>attempt(async()=>{let r=await fetch('/ops');if(!r.ok)throw Error('Start studio with --database FILE for read-only metrics');review(pretty(await r.json()))});
+$('node').oninput=()=>{try{JSON.parse($('node').value);$('error').textContent=''}catch(e){$('error').textContent=e.message}};
+$('domain').onchange()
+</script></html>

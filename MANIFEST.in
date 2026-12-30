@@ -1,0 +1,4 @@
+include README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md *.py ruff.toml requirements*.txt flowroom-handbook.html
+recursive-include docs *.md
+recursive-include tests *.py
+include LICENSE icon.svg icon.png mono.svg wordmark.svg
