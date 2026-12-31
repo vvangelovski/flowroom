@@ -90,3 +90,7 @@ assert policy.start(now=40 * 3600).due == 106 * 3600
 ```
 
 Extend the schedule in a new version before exhausting its finite horizon. Activation fails if there are too few scheduled hours. Keep this policy in native JSON. The simpler node method calculates a fixed interval for a known start time. ReviewDesk rejects delegation back to an earlier holder until release.
+
+Renaming a live task during an upgrade preserves its activation token and each seat's assignment chain. If A delegates to B and the stage is renamed, B still cannot delegate back to A. An authorized release ends that chain. A new activation starts independently, even if it reuses a path.
+
+No history conversion is necessary. Existing assignments remain recorded. Review past delegations across renamed stages for returns that older versions permitted. Resolve a disputed live assignment through an authorized release and reassignment with recorded reasons.

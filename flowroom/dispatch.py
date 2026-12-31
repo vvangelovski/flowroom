@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from random import randint
 from time import time
+from typing import Any
 
 from .graph import named, positive, require
 from .store import Store
@@ -72,7 +73,7 @@ class Dispatch:
             )
         ]
 
-    def claim(self, now: int, *, lease: int = 60, limit: int = 64):
+    def claim(self, now: int, *, lease: int = 60, limit: int = 64) -> dict[str, Any] | None:
         require(positive(lease) and positive(limit) and limit <= 1000, "Invalid lease or limit")
         query = """SELECT w.run FROM wake w LEFT JOIN lanes l ON l.run=w.run WHERE w.kind='effect' AND w.at<=? AND coalesce(l.lane,'default')=? ORDER BY w.at-coalesce(l.priority,0),w.run LIMIT ?"""
         for (run,) in self.store.db.execute(query, (now, self.lane, limit)).fetchall():

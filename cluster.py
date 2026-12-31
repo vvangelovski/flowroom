@@ -73,11 +73,16 @@ with tempfile.TemporaryDirectory(prefix="flow30-", dir="/tmp") as base:
             "faults",
             "paired",
             "race",
+            "pg_boundaries",
+            "comparison",
             "replication",
         )
         env["FLOW_LAB"] = base
         env["FLOW_BIN"] = str(bin_dir)
-        call(sys.executable, mode + ".py", *sys.argv[2:])
+        if mode == "comparison":
+            call(sys.executable, "-m", "comparison", "--cluster")
+        else:
+            call(sys.executable, mode + ".py", *sys.argv[2:])
     finally:
         if (data / "postmaster.pid").exists():
             call(*ctl, "-m", "fast", "stop")

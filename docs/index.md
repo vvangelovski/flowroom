@@ -62,4 +62,5 @@
 | Follow a worked example | [Recipes](58-recipes.md) |
 | Adopt Flowroom | [Adoption](59-adoption.md) |
 | Qualify an alpha | [Release](60-release.md) |
+| Compare persisted approvals | [Comparison](61-comparison.md) |
 | Keep an earlier approval definition | [Legacy API](legacy.md) |

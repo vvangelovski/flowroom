@@ -82,6 +82,8 @@ class Team:
         return (members - {c.member for c in active}) | {c.substitute for c in active}
 
     def desk(self, store, *, now: int) -> Desk:
+        require(type(now) is int and now >= 0, "Use integer UTC seconds")
+
         def allow(actor, action, run, path, seat):
             if action in ("withdraw", "release"):
                 return actor in self.supervisors
@@ -104,7 +106,7 @@ class Team:
                     previous = current
             return True
 
-        return Desk(store, allow)
+        return Desk(store, allow, _as_of=now, _at=lambda at: self.desk(store, now=at))
 
     def queue(self, store, actor: str, *, now: int):
         desk = self.desk(store, now=now)

@@ -18,12 +18,12 @@ class Conflict(ValueError):
     """The requested transition is not valid for this snapshot."""
 
 
-def require(test, message):
+def require(test: object, message: str) -> None:
     if not test:
         raise Conflict(message)
 
 
-def dump(x):
+def dump(x: object) -> str:
     return json.dumps(x, sort_keys=True, allow_nan=False, separators=(",", ":"))
 
 
@@ -31,7 +31,7 @@ def named(s):
     return type(s) is str and s.isidentifier() and len(s) <= 80
 
 
-def positive(n):
+def positive(n: object) -> bool:
     return type(n) is int and n > 0
 
 
@@ -290,7 +290,7 @@ class Flow:
         self._compile({"name": name, "version": version, "start": start, "nodes": nodes})
 
     @classmethod
-    def load(cls, document):
+    def load(cls, document: dict[str, object]) -> "Flow":
         f = cls.__new__(cls)
         f._compile(document)
         return f
@@ -743,7 +743,9 @@ class Flow:
             "revision": s["revision"],
         }
 
-    def migrate(self, snapshot, target, path, *, now, reason):
+    def migrate(
+        self, snapshot: Snapshot, target: "Flow", path: str, *, now: int, reason: str
+    ) -> Snapshot:
         self.preview(snapshot, target, path)
         s = snapshot.data
         require(

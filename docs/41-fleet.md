@@ -72,6 +72,7 @@ Draining prevents new claims and allows acknowledgments for the current generati
 
 ```python
 fleet.drain("shift")
+assert fleet.pulse(member, 3) == (1,)
 for job in (second, last):
     fleet.finish(member, job, now=3, success=True)
 assert fleet.claim(member, {"reserve"}, 4) is None
@@ -80,3 +81,13 @@ db.close()
 ```
 
 Admissions use a shared database lock and a least-recently-served tenant order within each lane. Earlier due times and priority break ties. The current implementation scans eligible work, so benchmark backlog size before scaling it up. Per-flow caps group versions by name. Per-tenant caps span lanes. Direct Store and Dispatch claims bypass these limits. Assign tenants before starting consumers or within your publishing transaction.
+
+## Upgrading existing workers
+
+Standalone heartbeats, drain requests and generation-specific worker shutdown now commit before returning. Within an existing SQLite transaction the caller still owns commit or rollback. Claim and finish include the heartbeat in their own transaction. A successful heartbeat does not acknowledge a delivery.
+
+No schema migration is required. Stop old workers before switching versions. Older SQLite connections could leave a transaction open after a standalone heartbeat or drain, even for an unknown name. Closing that connection could discard later starts and settlements visible on the same connection. Check affected runs from a fresh connection with replay and reconcile missing starts with the submitting application. Check the receiver's durable record for each run and activation token before resuming expired leases. Redelivery is possible. Deduplicate at the receiver and investigate unknown outcomes before repeating irreversible work. This update cannot reconstruct discarded writes.
+
+Within one generation, the heartbeat retains the greatest reported poll or settlement time. A delayed pulse or retry with an earlier timestamp cannot make the worker appear older. This does not extend leases. Joining again issues a new generation with its own initial timestamp. Use consistent UTC seconds across workers. If a clock jumped into the future, reconcile live work before rejoining because replacement fences the old generation.
+
+A stopped Worker returns zero on another run without joining the fleet. Create a fresh Worker to restart. Previously a stopped instance could supersede a replacement using the same slot name and leave the slot draining. For affected slots check the current generation, reconcile any unfinished delivery with the receiver and rejoin intentionally. No database conversion is needed.

@@ -44,6 +44,7 @@ class Pipeline:
     def _add(self, req: Request):
         require(not self.closed and len(self.pending) < self.limit, "Closed or full pipeline")
         require(all(type(k) is str and k.strip() for k in (req.run, req.key)), "Invalid IDs")
+        self.store._application_key(req.run, req.key)
         self.pending.append(req)
 
     def start(self, run: str, flow: Flow, *, now: int = 0, key: str = "start", **facts):

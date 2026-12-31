@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable, Container, Iterable, Mapping
 from dataclasses import dataclass, field, replace
+from typing import Any
 
 from .access import Desk
 from .graph import positive, require, task
 from .people import Calendar, Team
 from .stages import quorum
+from .store import Store
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,7 +53,9 @@ class Review:
         require(positive(hours) and escalate.isidentifier(), "Invalid escalation")
         return replace(self, hours=hours, fallback=escalate)
 
-    def node(self, then: str, *, start: int = 0, calendar: Calendar | None = None) -> dict:
+    def node(
+        self, then: str, *, start: int = 0, calendar: Calendar | None = None
+    ) -> dict[str, Any]:
         seconds = (
             (calendar or Calendar()).due(start, hours=self.hours) - start
             if self.hours
@@ -62,7 +67,7 @@ class Review:
 
     def scheduled(
         self, then: str, *, start: int, calendar: Calendar | None = None, days: int = 366
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Calculate the deadline at activation within a fixed calendar horizon."""
         if not self.hours:
             raise ValueError("Specify due_in first")
@@ -75,10 +80,18 @@ class Review:
             expired=self.fallback,
         ) | {"working": windows, "valid_from": start}
 
-    def desk(self, store, team: Team, directory: Directory, *, now: int, resolve=None) -> Desk:
+    def desk(
+        self,
+        store: Store,
+        team: Team,
+        directory: Directory,
+        *,
+        now: int,
+        resolve: Callable[[str, dict[str, Any], Directory], Container[str]] | None = None,
+    ) -> Desk:
         base = team.desk(store, now=now)
 
-        def allowed(actor, action, run, path, seat):
+        def allowed(actor: str, action: str, run: str, path: str, seat: str) -> bool:
             if seat not in self.seats or not base.allowed(actor, action, run, path, seat):
                 return False
             if action in ("release", "withdraw"):
@@ -98,9 +111,23 @@ class Review:
                 for other, v in votes.items()
             )
 
-        return ReviewDesk(store, allowed)
+        return ReviewDesk(
+            store,
+            allowed,
+            _as_of=now,
+            _at=lambda at: self.desk(store, team, directory, now=at, resolve=resolve),
+        )
 
-    def suggest(self, desk: Desk, run: str, path: str, seat: str, actors, *, load=None):
+    def suggest(
+        self,
+        desk: Desk,
+        run: str,
+        path: str,
+        seat: str,
+        actors: Iterable[str],
+        *,
+        load: Mapping[str, float] | None = None,
+    ) -> str | None:
         active = desk.store.get(run).data["active"].get(path, {})
         if seat not in active.get("seats", ()) or seat in active["votes"]:
             return None
@@ -117,25 +144,26 @@ class Review:
 class ReviewDesk(Desk):
     """Forbid delegation back to any holder in this assignment chain."""
 
-    def act(self, run, action, *, actor, path, seat, key, expected, now, **kwargs):
-        self.check(actor, action, run, path, seat)
-        if action == "delegate" and self.store.get(run).revision == expected:
+    def _check_delegate(
+        self, run: str, path: str, seat: str, expected: int, target: str
+    ) -> None:
+        super()._check_delegate(run, path, seat, expected, target)
+        current = self.store.get(run)
+        if current.revision == expected:
+            # An upgrade can rename a live task without changing its run-local token.
+            token = current.data["active"].get(path, {}).get("token")
             holders = set()
             for _, _cmd, state in self.store.stream(run):
-                owner = state.data["active"].get(path, {}).get("owners", {}).get(seat)
+                owner = next(
+                    (
+                        task.get("owners", {}).get(seat)
+                        for task in state.data["active"].values()
+                        if task["token"] == token
+                    ),
+                    None,
+                )
                 if owner:
                     holders.add(owner)
                 else:
                     holders.clear()
-            require(kwargs.get("to") not in holders, "Delegation cycle")
-        return super().act(
-            run,
-            action,
-            actor=actor,
-            path=path,
-            seat=seat,
-            key=key,
-            expected=expected,
-            now=now,
-            **kwargs,
-        )
+            require(target not in holders, "Delegation cycle")

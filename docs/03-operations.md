@@ -101,3 +101,15 @@ with Store() as db:
 ```
 
 Only successful effects with undo names enter the compensation stack. The order follows acknowledgements in reverse. A compensating handler receives its own new token. Use the case ID and your reservation ledger to identify the resource to reverse. Reconcile outstanding leases before cancellation. Compensation can fail and require an operator retry. A completed run is terminal. Model later returns as new workflows.
+
+## Migrate scheduler receipts
+
+This guidance applies to the Store scheduler. New internal receipts use keys starting with `@flowroom/` and carry `internal: true` in the command envelope. Keep that metadata when moving archives. Application arguments are separate. New application writes through start, send and pipelines reject the reserved prefix. An exact retry of a pre-existing application receipt at that spelling is still allowed. If an old application key occupies an internal slot, the scheduler uses a free suffix. Consumers should inspect the action and stored metadata instead of parsing internal keys.
+
+1. Pause writers and workers together. Save a verified backup, record each open case revision, and reconcile active leases with the destination. Avoid mixed-version writers. Older workers do not understand the new settlement keys.
+2. Check application key generators for `@flowroom/`. Choose a separate prefix such as `app/` for future requests. Keep existing keys for retries. Earlier documentation reserved `timer/`, `claim/` and `settle/` by convention. Earlier writers also generated `renew/` keys. These old spellings no longer obstruct new internal writes.
+3. Upgrade all readers and writers together. No schema conversion or history rewrite is required. Full replay checks the original log. A matching old `settle/<lease>` acknowledgement or failure can still return its receipt. A different outcome, token or path conflicts. Repeated renewal can append another revision even if the lease deadline stays unchanged.
+4. For a stalled timer, inspect the case and due time, then sweep again at the actual current time. Recheck all due cases because an earlier sweep may have committed only part of its list.
+5. For an interrupted settlement, look up the destination result by case and activation token. If the lease remains valid, settle the known result with the original job. After expiry, reclaim and reconcile with the same destination key before executing anything. If the outcome is uncertain, suspend automatic delivery and resolve it with the destination operator. Check history and replay before resuming workers.
+
+A handler may run twice when its external write succeeds and the local acknowledgement fails. Store the destination's unique key and business result atomically. Use a separate deployment namespace when case IDs can repeat. A changed lease never establishes a new business request. Do not downgrade against live post-upgrade receipts without a tested compatibility plan. Restoring a database cannot reverse an external write.

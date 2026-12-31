@@ -35,13 +35,13 @@ Flow.start(now=0, **facts) creates revision one. Flow.apply(snapshot, action, no
 | retry | Blocked effect path, token and operator reason |
 | migrate | Store.send uses target version, destination task path and reason. Pure callers use Flow.migrate |
 
-Store.start(run, flow, key="start", now=0, **facts) pins the definition. Store.send(run, action, key=..., expected=..., now=..., **args) persists a transition. Reserve the start key and timer/, claim/ and settle/ prefixes for internal use. Store.register pins a future definition. Store.get returns the latest snapshot. Store.history and Store.replay include the whole run and scale with its length.
+Store.start(run, flow, key="start", now=0, **facts) pins the definition. Store.send(run, action, key=..., expected=..., now=..., **args) persists a transition. Keep the start receipt unique within its case. Use stable application keys such as `app/order-17`. The Store scheduler reserves `@flowroom/` for new timer, claim, renewal and settlement receipts. Existing histories remain readable. See [receipt migration and recovery](03-operations.md). Store.register pins a future definition. Store.get returns the latest snapshot. Store.history and Store.replay include the whole run and scale with its length.
 
 Store.inbox(seat, limit=100) returns tuples of run, path and due time. Store.due(now, limit=100) reports due cases. Sweep and claim scan separate indexes for timers and effects. Their limit is a candidate count from one to 1,000. Claim returns one job or None. Store.settle(job, now=..., success=...) records an acknowledgement or failure. A duplicate settlement with the same result returns the original receipt. Never modify a job before settling it.
 
 ## Human commands
 
-Use Desk.act with run, action, actor, path, seat, key, expected revision and now. Supply a nonblank reason for all ownership changes and withdrawals.
+Use Desk.act with run, action, actor, path, seat, key, expected revision and now. Supply a nonblank reason for all ownership changes and withdrawals. Team and Review desks check the action time on every write. For an exact retry, keep the original now and pass current UTC seconds as authorize_at. See [leave cover and retries](15-workforce.md).
 
 | Action | Effect |
 |---|---|
