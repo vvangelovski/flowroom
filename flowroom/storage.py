@@ -5,7 +5,12 @@ from __future__ import annotations
 import base64
 import json
 import zlib
+from collections.abc import Iterator
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from .store import Store
 
 from .graph import Flow, Snapshot, dump, positive, require
 
@@ -36,7 +41,7 @@ def pack(state):
     return "!1" + dump([data[k] for k in _FIELDS])
 
 
-def expand(text):
+def expand(text: str) -> str:
     if text.startswith("!1"):
         data = dict(zip(_FIELDS, json.loads(text[2:]), strict=True))
         data["active"] = {
@@ -50,7 +55,9 @@ def expand(text):
     return text
 
 
-def decode(store, run, raw, cache=None):
+def decode(
+    store: Store, run: str, raw: str, cache: dict[int, dict[str, Any]] | None = None
+) -> Snapshot:
     text = expand(raw)
     if not text.startswith("@"):
         return Snapshot(text)
@@ -68,13 +75,15 @@ def decode(store, run, raw, cache=None):
     return Snapshot(dump(cache[base] | json.loads(patch)))
 
 
-def stream(store, run, *, after=0, page_size=256):
+def stream(
+    store: Store, run: str, *, after: int = 0, page_size: int = 256
+) -> Iterator[tuple[str, dict[str, Any], Snapshot]]:
     require(
         positive(page_size) and page_size <= 4096 and type(after) is int and after >= 0,
         "Invalid range",
     )
     stop = store.get(run).revision
-    cache: dict = {}
+    cache: dict[int, dict[str, Any]] = {}
     while after < stop:
         page = store.db.execute(
             "SELECT id,revision,cmd,body FROM events WHERE run=? AND revision>? AND revision<=? ORDER BY revision LIMIT ?",
@@ -96,7 +105,7 @@ class Footprint:
     checkpoints: int
 
 
-def inspect(store, run):
+def inspect(store: Store, run: str) -> Footprint:
     store.get(run)
     row = store.db.execute(
         "SELECT count(*),sum(length(cmd)+length(body)),sum(CASE WHEN substr(body,1,1)='@' THEN 0 ELSE 1 END) FROM events WHERE run=?",
@@ -163,7 +172,9 @@ class Compaction:
             return inspect(store, self.run)
 
 
-def plan(store, run, *, checkpoint_every=100, retain_latest=1):
+def plan(
+    store: Store, run: str, *, checkpoint_every: int = 100, retain_latest: int = 1
+) -> Compaction:
     require(
         positive(checkpoint_every) and type(retain_latest) is int and retain_latest >= 0,
         "Invalid retention",

@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:290px minmax(0,1fr);color:#172e43;background:#fafcfd;font:16px/1.65 system-ui}aside{padding:28px 22px;background:#152d43;position:sticky;top:0;height:100vh;color:white;overflow:auto}aside strong{font-size:24px;letter-spacing:-1px}aside p{color:#9de9cf;font-size:14px}input{padding:10px;border:0;border-radius:6px;font:inherit;width:100%}nav a{display:block;color:#f1f8fe;padding:8px 0;font-size:14px;text-decoration:none}nav a:hover,nav a:focus{color:#87edce;text-decoration:underline}main{width:min(100%,940px);margin:auto;padding:0 5% 100px;overflow-wrap:anywhere}article{padding:26px 0;border-bottom:1px solid #ddd}h1,h2{line-height:1.2;letter-spacing:-.6px}h1{font-size:clamp(30px,4vw,46px)}h2{margin-top:36px}a{color:#08654f}pre{background:#142f43;color:#dcf7ed;padding:34px 18px 15px;overflow:auto;position:relative;border-radius:10px;font-size:14px}button{position:absolute;right:8px;top:6px;background:#255269;color:white;border:0;padding:5px 12px;cursor:pointer;border-radius:5px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;vertical-align:top;border:1px solid #d7dfe5;text-align:left}th{background:#e4efef}.scroll{overflow:auto}small{color:#9de9cf}
 @media(max-width:750px){body{display:block}aside{height:auto;position:static;padding:14px}nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}nav a{font-size:12px}pre{font-size:12px}}
 @media print{aside,button{display:none}body{display:block}article{break-before:page}pre{color:black;white-space:pre-wrap}}
-</style><aside><strong>Flowroom</strong><p>Developer handbook · Python 3.12+</p><input id="search" aria-label="Search" type="search" placeholder="Search prose and code"><br><small role="status"></small><nav><a href="#p0">00 · Flowroom</a><a href="#p1">01 · Graph patterns</a><a href="#p2">02 · Durable procurement</a><a href="#p3">03 · Timers, retries and compensation</a><a href="#p4">04 · Move a pending review safely</a><a href="#p5">05 · Django integration</a><a href="#p6">06 · Studio, CLI and performance</a><a href="#p7">07 · API contracts and failure guide</a><a href="#p8">08 · Run multiple workers on PostgreSQL</a><a href="#p9">09 · Deliver an effect from asyncio</a><a href="#p10">10 · Choose reviewers at runtime</a><a href="#p11">11 · Exchange a workflow with Studio</a><a href="#p12">12 · Protect approvals and diagnose stalls</a><a href="#p13">13 · Investigate a disputed approval</a><a href="#p14">14 · Upgrade in-flight cases</a><a href="#p15">15 · Assign a review during leave</a><a href="#p16">16 · Operate a delivery queue</a><a href="#p17">17 · Test a year of work in seconds</a><a href="#p18">18 · Exchange BPMN and inspect changes</a><a href="#p19">19 · Integrate an existing application</a><a href="#p20">20 · Public API index</a><a href="#p21">21 · Commit related commands together</a><a href="#p22">22 · Import a backlog safely</a><a href="#p23">23 · Reduce history size without dropping receipts</a><a href="#p24">24 · Restore a case into an empty store</a><a href="#p25">25 · Check a rolling deployment</a><a href="#p26">26 · Race a message against a deadline</a><a href="#p27">27 · Escalate work and handle errors</a><a href="#p28">28 · Find an approval bypass</a><a href="#p29">29 · Compose an approval policy</a><a href="#p30">30 · Inspect a running queue</a><a href="#p31">31 · Feed another Room from a case</a><a href="#p32">32 · Connect an external worker</a><a href="#p33">33 · Rehearse a policy change</a><a href="#p34">34 · Reproduce the evidence</a><a href="#p35">35 · Prove a mandatory approval</a><a href="#p36">36 · Understand verification limits</a><a href="#p37">37 · Turn a violation into a regression test</a><a href="#p38">38 · Rehearse a policy change</a><a href="#p39">39 · Upgrade a small group first</a><a href="#p40">40 · Recover an interrupted rollout</a><a href="#p41">41 · Share a queue fairly</a><a href="#p42">42 · Run a worker from Python</a><a href="#p43">43 · Replace a failed worker</a><a href="#p44">44 · Answer questions about a live case</a><a href="#p45">45 · Inspect a workflow in the terminal</a><a href="#p46">46 · Compile repeated approval paths</a><a href="#p47">47 · Bound the lifetime of input caches</a><a href="#p48">48 · Build a verification policy</a><a href="#p49">49 · Inspect elapsed-time violations</a><a href="#p50">50 · Reduce a failing scenario</a><a href="#p51">51 · Diagnose an impossible quorum</a><a href="#p52">52 · Compare releases against history</a><a href="#p53">53 · Plan a version cutover</a><a href="#p54">54 · Declare a Django approval</a><a href="#p55">55 · Commit a Django action exactly once per transactional receipt</a><a href="#p56">56 · Test rejected operations</a><a href="#p57">57 · Rehearse a release without Django</a><a href="#p58">58 · Find a worked recipe</a><a href="#p59">59 · Adopt one workflow at a time</a><a href="#p60">60 · Qualify a local alpha</a><a href="#p61">61 · Flowroom guides</a><a href="#p62">62 · Flowroom · First response and quorum</a><a href="#p63">63 · Evaluation boundaries</a><a href="#p64">64 · Local development</a><a href="#p65">65 · MIT License</a></nav></aside><main><article id="p0"><section><h1>Flowroom</h1>
+</style><aside><strong>Flowroom</strong><p>Developer handbook · Python 3.12+</p><input id="search" aria-label="Search" type="search" placeholder="Search prose and code"><br><small role="status"></small><nav><a href="#p0">00 · Flowroom</a><a href="#p1">01 · Graph patterns</a><a href="#p2">02 · Durable procurement</a><a href="#p3">03 · Timers, retries and compensation</a><a href="#p4">04 · Move a pending review safely</a><a href="#p5">05 · Django integration</a><a href="#p6">06 · Studio, CLI and performance</a><a href="#p7">07 · API contracts and failure guide</a><a href="#p8">08 · Run multiple workers on PostgreSQL</a><a href="#p9">09 · Deliver an effect from asyncio</a><a href="#p10">10 · Choose reviewers at runtime</a><a href="#p11">11 · Exchange a workflow with Studio</a><a href="#p12">12 · Protect approvals and diagnose stalls</a><a href="#p13">13 · Investigate a disputed approval</a><a href="#p14">14 · Upgrade in-flight cases</a><a href="#p15">15 · Assign a review during leave</a><a href="#p16">16 · Operate a delivery queue</a><a href="#p17">17 · Test a year of work in seconds</a><a href="#p18">18 · Exchange BPMN and inspect changes</a><a href="#p19">19 · Integrate an existing application</a><a href="#p20">20 · Public API index</a><a href="#p21">21 · Commit related commands together</a><a href="#p22">22 · Import a backlog safely</a><a href="#p23">23 · Reduce history size without dropping receipts</a><a href="#p24">24 · Restore a case into an empty store</a><a href="#p25">25 · Check a rolling deployment</a><a href="#p26">26 · Race a message against a deadline</a><a href="#p27">27 · Escalate work and handle errors</a><a href="#p28">28 · Find an approval bypass</a><a href="#p29">29 · Compose an approval policy</a><a href="#p30">30 · Inspect a running queue</a><a href="#p31">31 · Feed another Room from a case</a><a href="#p32">32 · Connect an external worker</a><a href="#p33">33 · Rehearse a policy change</a><a href="#p34">34 · Reproduce the evidence</a><a href="#p35">35 · Prove a mandatory approval</a><a href="#p36">36 · Understand verification limits</a><a href="#p37">37 · Turn a violation into a regression test</a><a href="#p38">38 · Rehearse a policy change</a><a href="#p39">39 · Upgrade a small group first</a><a href="#p40">40 · Recover an interrupted rollout</a><a href="#p41">41 · Share a queue fairly</a><a href="#p42">42 · Run a worker from Python</a><a href="#p43">43 · Replace a failed worker</a><a href="#p44">44 · Answer questions about a live case</a><a href="#p45">45 · Inspect a workflow in the terminal</a><a href="#p46">46 · Compile repeated approval paths</a><a href="#p47">47 · Bound the lifetime of input caches</a><a href="#p48">48 · Build a verification policy</a><a href="#p49">49 · Inspect elapsed-time violations</a><a href="#p50">50 · Reduce a failing scenario</a><a href="#p51">51 · Diagnose an impossible quorum</a><a href="#p52">52 · Compare releases against history</a><a href="#p53">53 · Plan a version cutover</a><a href="#p54">54 · Declare a Django approval</a><a href="#p55">55 · Commit a Django action exactly once per transactional receipt</a><a href="#p56">56 · Test rejected operations</a><a href="#p57">57 · Rehearse a release without Django</a><a href="#p58">58 · Find a worked recipe</a><a href="#p59">59 · Adopt one workflow at a time</a><a href="#p60">60 · Qualify a local alpha</a><a href="#p61">61 · Compare persisted approvals</a><a href="#p62">62 · Flowroom guides</a><a href="#p63">63 · Flowroom · First response and quorum</a><a href="#p64">64 · Evaluation boundaries</a><a href="#p65">65 · Local development</a><a href="#p66">66 · MIT License</a></nav></aside><main><article id="p0"><section><h1>Flowroom</h1>
 <p><strong>Durable approval workflows in Python.</strong> Define who needs to act, what happens when a deadline passes, and how an open case moves to a new policy. Run the same workflow in memory, persist it in SQLite or PostgreSQL, or commit it alongside your Django models.</p>
-<p><strong>Python 3.12+</strong> · <strong>Alpha</strong> · <strong>No core dependencies</strong> · <a href="#p65">MIT</a></p>
-<p><a href="#p54">Django</a> · <a href="#p8">PostgreSQL</a> · <a href="#p7">API reference</a> · <a href="#p61">All guides</a></p></section><section><h2>Quick start</h2>
+<p><strong>Python 3.12+</strong> · <strong>Alpha</strong> · <strong>No core dependencies</strong> · <a href="#p66">MIT</a></p>
+<p><a href="#p54">Django</a> · <a href="#p8">PostgreSQL</a> · <a href="#p7">API reference</a> · <a href="#p62">All guides</a></p></section><section><h2>Quick start</h2>
 <p>From a clone of this repository, in a fresh virtual environment, install the core package.</p>
 <pre><code class="language-sh">python -m pip install .
 </code></pre>
@@ -68,9 +68,9 @@ assert case.status == &quot;completed&quot;
 </tr>
 </tbody>
 </table></div></section><section><h2>Deployment boundaries</h2>
-<p>Flowroom is an alpha. Your application authenticates actors, isolates tenants and schedules workers. External services must handle retries safely. Rehearse recovery with representative data before relying on a workflow. See <a href="#p63">security guidance</a> and the <a href="#p60">release checklist</a>.</p></section><section><h2>Development</h2>
-<p>Run <code>python -S verify.py</code> for the standalone tests and executable examples. For Django, migration checks and Ruff, install <code>requirements-dev.txt</code> and run <code>python verify.py --full</code>. See <a href="#p64">contributing</a> and the offline handbook.</p></section><section><h2>License</h2>
-<p><a href="#p65">MIT</a> © 2026 Vasil Vangelovski</p></section></article><article id="p1"><section><h1>Graph patterns</h1>
+<p>Flowroom is an alpha. Your application authenticates actors, isolates tenants and schedules workers. External services must handle retries safely. Rehearse recovery with representative data before relying on a workflow. See <a href="#p64">security guidance</a> and the <a href="#p60">release checklist</a>.</p></section><section><h2>Development</h2>
+<p>Run <code>python -S verify.py</code> for the standalone tests and executable examples. For Django, migration checks and Ruff, install <code>requirements-dev.txt</code> and run <code>python verify.py --full</code>. See <a href="#p65">contributing</a> and the offline handbook.</p></section><section><h2>License</h2>
+<p><a href="#p66">MIT</a> © 2026 Vasil Vangelovski</p></section></article><article id="p1"><section><h1>Graph patterns</h1>
 <p>A Flow has a stable name, a positive version and a local start node. Use keyword arguments to give each step a name. The order of declarations is irrelevant. A step names its successor explicitly.</p></section><section><h2>Run two checks at once</h2>
 <p>A repair may proceed only when the work area is clear and the part has arrived. The first branch needs an authorized person's vote. The second waits for a message.</p>
 <pre><code class="language-python">from flowroom import Flow, call, end, everyone, parallel, task, wait
@@ -294,7 +294,16 @@ with Store() as db:
         db.settle(job, now=2, success=True)
     assert db.replay(&quot;42&quot;).status == &quot;cancelled&quot;
 </code></pre>
-<p>Only successful effects with undo names enter the compensation stack. The order follows acknowledgements in reverse. A compensating handler receives its own new token. Use the case ID and your reservation ledger to identify the resource to reverse. Reconcile outstanding leases before cancellation. Compensation can fail and require an operator retry. A completed run is terminal. Model later returns as new workflows.</p></section></article><article id="p4"><section><h1>Move a pending review safely</h1>
+<p>Only successful effects with undo names enter the compensation stack. The order follows acknowledgements in reverse. A compensating handler receives its own new token. Use the case ID and your reservation ledger to identify the resource to reverse. Reconcile outstanding leases before cancellation. Compensation can fail and require an operator retry. A completed run is terminal. Model later returns as new workflows.</p></section><section><h2>Migrate scheduler receipts</h2>
+<p>This guidance applies to the Store scheduler. New internal receipts use keys starting with <code>@flowroom/</code> and carry <code>internal: true</code> in the command envelope. Keep that metadata when moving archives. Application arguments are separate. New application writes through start, send and pipelines reject the reserved prefix. An exact retry of a pre-existing application receipt at that spelling is still allowed. If an old application key occupies an internal slot, the scheduler uses a free suffix. Consumers should inspect the action and stored metadata instead of parsing internal keys.</p>
+<ol>
+<li>Pause writers and workers together. Save a verified backup, record each open case revision, and reconcile active leases with the destination. Avoid mixed-version writers. Older workers do not understand the new settlement keys.</li>
+<li>Check application key generators for <code>@flowroom/</code>. Choose a separate prefix such as <code>app/</code> for future requests. Keep existing keys for retries. Earlier documentation reserved <code>timer/</code>, <code>claim/</code> and <code>settle/</code> by convention. Earlier writers also generated <code>renew/</code> keys. These old spellings no longer obstruct new internal writes.</li>
+<li>Upgrade all readers and writers together. No schema conversion or history rewrite is required. Full replay checks the original log. A matching old <code>settle/&lt;lease&gt;</code> acknowledgement or failure can still return its receipt. A different outcome, token or path conflicts. Repeated renewal can append another revision even if the lease deadline stays unchanged.</li>
+<li>For a stalled timer, inspect the case and due time, then sweep again at the actual current time. Recheck all due cases because an earlier sweep may have committed only part of its list.</li>
+<li>For an interrupted settlement, look up the destination result by case and activation token. If the lease remains valid, settle the known result with the original job. After expiry, reclaim and reconcile with the same destination key before executing anything. If the outcome is uncertain, suspend automatic delivery and resolve it with the destination operator. Check history and replay before resuming workers.</li>
+</ol>
+<p>A handler may run twice when its external write succeeds and the local acknowledgement fails. Store the destination's unique key and business result atomically. Use a separate deployment namespace when case IDs can repeat. A changed lease never establishes a new business request. Do not downgrade against live post-upgrade receipts without a tested compatibility plan. Restoring a database cannot reverse an external write.</p></section></article><article id="p4"><section><h1>Move a pending review safely</h1>
 <p>Make a new definition for each policy change. Keep the old one available for history. Flowroom validates the definition identity on pure transitions. Store pins one document per name and version.</p></section><section><h2>Preview a stricter review</h2>
 <pre><code class="language-python">from flowroom import Flow, Store, Conflict, task, end, everyone
 from flowroom.samples import example
@@ -682,9 +691,9 @@ assert serial[1].pending == (&quot;panel&quot;,)
 </tr>
 </tbody>
 </table></div>
-<p>Store.start(run, flow, key="start", now=0, **facts) pins the definition. Store.send(run, action, key=..., expected=..., now=..., **args) persists a transition. Reserve the start key and timer/, claim/ and settle/ prefixes for internal use. Store.register pins a future definition. Store.get returns the latest snapshot. Store.history and Store.replay include the whole run and scale with its length.</p>
+<p>Store.start(run, flow, key="start", now=0, **facts) pins the definition. Store.send(run, action, key=..., expected=..., now=..., **args) persists a transition. Keep the start receipt unique within its case. Use stable application keys such as <code>app/order-17</code>. The Store scheduler reserves <code>@flowroom/</code> for new timer, claim, renewal and settlement receipts. Existing histories remain readable. See <a href="#p3">receipt migration and recovery</a>. Store.register pins a future definition. Store.get returns the latest snapshot. Store.history and Store.replay include the whole run and scale with its length.</p>
 <p>Store.inbox(seat, limit=100) returns tuples of run, path and due time. Store.due(now, limit=100) reports due cases. Sweep and claim scan separate indexes for timers and effects. Their limit is a candidate count from one to 1,000. Claim returns one job or None. Store.settle(job, now=..., success=...) records an acknowledgement or failure. A duplicate settlement with the same result returns the original receipt. Never modify a job before settling it.</p></section><section><h2>Human commands</h2>
-<p>Use Desk.act with run, action, actor, path, seat, key, expected revision and now. Supply a nonblank reason for all ownership changes and withdrawals.</p>
+<p>Use Desk.act with run, action, actor, path, seat, key, expected revision and now. Supply a nonblank reason for all ownership changes and withdrawals. Team and Review desks check the action time on every write. For an exact retry, keep the original now and pass current UTC seconds as authorize_at. See <a href="#p15">leave cover and retries</a>.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -1192,8 +1201,24 @@ assert desk.act(action=&quot;assign&quot;, reason=&quot;on shift&quot;, **args).
 desk.act(action=&quot;delegate&quot;, to=&quot;D&quot;, reason=&quot;coverage&quot;, **transfer)
 assert not team.queue(db, &quot;A&quot;, now=3)
 </code></pre></section><section><h2>Release an assignment</h2>
-<p>When coverage expires a supervisor can clear the unvoted seat.</p>
-<pre><code class="language-python">later = team.desk(db, now=10)
+<p>When coverage expires a supervisor can clear the unvoted seat. D still owns the assignment, but cannot vote at second 10. The earlier desk also denies a retry of the transfer because its target is no longer eligible.</p>
+<pre><code class="language-python">try:
+    desk.act(
+        &quot;M&quot;, &quot;vote&quot;, actor=&quot;D&quot;, path=&quot;routine&quot;, seat=&quot;safety&quot;, key=&quot;late&quot;, expected=3, now=10
+    )
+except PermissionError:
+    assert db.get(&quot;M&quot;).revision == 3
+else:
+    raise AssertionError(&quot;Expired cover accepted&quot;)
+
+try:
+    desk.act(action=&quot;delegate&quot;, to=&quot;D&quot;, reason=&quot;coverage&quot;, authorize_at=10, **transfer)
+except PermissionError:
+    assert db.get(&quot;M&quot;).revision == 3
+else:
+    raise AssertionError(&quot;Expired delegate received a receipt&quot;)
+
+later = team.desk(db, now=10)
 release = args | dict(actor=&quot;lead&quot;, key=&quot;clear&quot;, expected=3, now=10)
 assert later.act(action=&quot;release&quot;, reason=&quot;leave ended&quot;, **release).revision == 4
 </code></pre></section><section><h2>Separate duties</h2>
@@ -1204,7 +1229,11 @@ assert isinstance(results[&quot;B&quot;], PermissionError)
 assert results[&quot;A&quot;].pending == (&quot;sign&quot;,)
 assert not later.inbox(&quot;A&quot;, &quot;manager&quot;) and later.inbox(&quot;M&quot;, &quot;manager&quot;)
 db.close()
-</code></pre></section><section><h2>Limits</h2>
+</code></pre></section><section><h2>Bind decisions to the correct time</h2>
+<p>The host supplies nonnegative integer UTC seconds from a trusted clock. Cover includes its start and excludes its end. For a new command set <code>now</code> to the current decision time. Team and Review desks recheck the caller, a proposed delegate and, on a fresh vote, earlier voters on that active task. A retained desk cannot move the policy clock behind its construction time or the stored case clock. A new command with an older timestamp conflicts if the actor is otherwise eligible.</p>
+<p>For a lost response keep the original command, key, revision and <code>now</code>. Supply the current decision time as <code>authorize_at</code>, or build a fresh desk with that time. The later time is for authorization only and must be at least the original command time. Only an old revision may use a later decision time. Access denial can prevent retrieval of a previously successful receipt. An identical request repeated with both the original desk and original time supplies no evidence that real time has passed. No wall clock is read automatically.</p>
+<p>Build a new desk for each request with the current roster, supervisor list, directory and policy. Inbox, suggestion and direct permission reads use the desk's construction time. A retained desk cannot discover a replacement Team or Directory. Custom Desk callbacks still own their policy clock. External policy updates and store writes do not share a lock. A host requiring atomic revocation must coordinate them in a shared transaction.</p>
+<p>Expiry leaves ownership intact. Have a supervisor release an unvoted seat or withdraw a revoked vote from an active panel, record the reason, then reload the revision. Reconcile already completed approvals separately. Never bypass denial by resending through the trusted Store API.</p></section><section><h2>Limits</h2>
 <p>The team queue caps each seat at 1,000 visible rows. Its policy checks read history and can be expensive. Use an indexed application projection for large teams. Treat leave dates, memberships and supervisor permissions as privileged inputs. Use distinct task paths for distinct duties. Model escalation as a timeout edge to another task, then give that task its own deadline.</p></section></article><article id="p16"><section><h1>Operate a delivery queue</h1>
 <p>An effect is a durable request for an external action. Flowroom records the effect and its wake-up in the same transaction as the state change. The handler runs outside that transaction.</p></section><section><h2>Define a delivery</h2>
 <p>Use a named handler with a finite failure budget.</p>
@@ -1476,7 +1505,7 @@ db.close()
     allowed: Callable[[str, str, str, str, str], bool]
     check(self, actor, action, run, path, seat)
     inbox(self, actor, seat, *, limit=100)
-    act(self, run, action, *, actor, path, seat, key, expected, now, **kwargs)
+    act(self, run, action, *, actor, path, seat, key, expected, now, authorize_at: int | None=None, **kwargs)
     bulk(self, commands)
 </code></pre></section><section><h2>flowroom.analysis</h2>
 <pre><code class="language-text">class Finding
@@ -4080,7 +4109,8 @@ flowroom check repair.json
 flowroom init procurement &gt; order.json
 flowroom verify order.json
 </code></pre>
-<p>Run this outside the source checkout. A nonzero verification result requires reading the reported property and bounds. An incomplete search leaves the answer open. See <a href="#p37">witnesses</a>.</p></section><section><h2>Compatibility contract</h2>
+<p>Run this outside the source checkout. A nonzero verification result requires reading the reported property and bounds. An incomplete search leaves the answer open. See <a href="#p37">witnesses</a>.</p>
+<p>For the bundled procurement fixture the verifier exits 1. Compensation is proven, the deadline rule is violated and progress is inconclusive. Use <code>flowroom check order.json</code> for a topology check.</p></section><section><h2>Compatibility contract</h2>
 <p>Treat exported names in <a href="#p7">the reference</a> as the review surface. Pin the exact alpha while evaluating. Internal modules, experimental tooling and serialized formats may change between alphas. Preserve the old interpreter, package and definitions until you have checked restored histories. Never edit a published definition in place. Increment its version and review proposed stage mappings.</p></section><section><h2>Release rehearsal</h2>
 <ul>
 <li>Run <a href="#p34">the qualification commands</a> in the extracted lab. Check the Python matrix, optional extras, wheel installation, static types and browser separately.</li>
@@ -4088,7 +4118,119 @@ flowroom verify order.json
 <li>Exercise <a href="#p25">deployment</a>, <a href="#p43">worker fencing</a> and restoration against disposable databases. A checkpoint with no final reconciliation is incomplete.</li>
 <li>Keep Studio on loopback with trusted data. The host owns authentication, tenant filtering and external idempotency. Never put secrets in serialized workflow facts.</li>
 <li>Before distribution, confirm package ownership, release authority and a private vulnerability reporting channel.</li>
-</ul></section></article><article id="p61"><section><h1>Flowroom guides</h1>
+</ul></section></article><article id="p61"><section><h1>Compare persisted approvals</h1>
+<p>This preparation covers four successful approval paths. The original integrated survey described in <a href="#p34">qualification</a> needs the external desk, policy implementations and datasets. The standalone tree at 3ed0896 also lacks the M30 and M55 source trees, the sibling Room fixtures and the raw JSON consumed by evidence.py. The new comparison package cannot supply those inputs. The paired lab compares Flowroom versions, shared_corpus compares BPMN readiness, and performance.py exercises standalone operations. None measures these three adapters together.</p></section><section><h2>Repeat the correctness check</h2>
+<p>From the repository root with Python 3.12+ and uv, use a fresh shell. Keep assertions enabled.</p>
+<pre><code class="language-sh">set -eu
+python -S -m unittest -v tests.test_boundaries tests.test_engine.GraphTests.test_orders
+lab=$(mktemp -d)
+uv venv --python python &quot;$lab/env&quot;
+. &quot;$lab/env/bin/activate&quot;
+uv pip install -r requirements-comparison.txt ruff==0.17.8
+uv pip freeze &gt; &quot;$lab/packages.txt&quot;
+python -m comparison &gt; &quot;$lab/sqlite.jsonl&quot;
+cmp comparison/sqlite.jsonl &quot;$lab/sqlite.jsonl&quot;
+ruff check .
+ruff format --check .
+</code></pre>
+<p>The recorded run used CPython 3.13.18, SQLite 3.46.1, Flowroom 0.1.0a1, Django 5.2.20 and django-viewflow 2.5.2. Resolved dependencies were asgiref 3.14.0, django-filter 26.2, django-fsm 5.1.2, django-jsonstore 26.11.0 and sqlparse 0.6.1. The source-only lab uses its own settings and temporary file. No optional packages enter the core wheel.</p>
+<p>Read comparison/sqlite.jsonl as one array per case and adapter. Each pair is the command actor and the persisted step <strong>after</strong> committing. Desk starts the case. The four independent oracles in comparison/cases.py yielded 12 matching traces and 42 committed commands.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Voters in order</th>
+<th>Steps from start through sign-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maintenance routine</td>
+<td>quality, manager</td>
+<td>routine, sign, completed</td>
+</tr>
+<tr>
+<td>Maintenance high</td>
+<td>safety, audit, manager</td>
+<td>panel, panel, sign, completed</td>
+</tr>
+<tr>
+<td>Procurement routine</td>
+<td>finance, buyer</td>
+<td>routine, sign, completed</td>
+</tr>
+<tr>
+<td>Procurement high</td>
+<td>director, finance, buyer</td>
+<td>panel, panel, sign, completed</td>
+</tr>
+</tbody>
+</table></div></section><section><h2>What the comparison establishes</h2>
+<p>Each adapter receives the same domain, high flag and identities. The host checks role eligibility and distinct actors on committed votes. The first two domain roles can handle routine work. High work takes two distinct votes from three eligible roles. The fourth role signs. Each start or vote uses one outer Django transaction with a unique per-case revision journaled alongside the workflow change. Before the first real vote the runner rolls back a trial vote and journal insert, checks the initial step and journal count, then retries. It reads state again through fresh ORM queries after every commit and checks the full journal. This checks visible rollback and committed transitions on one connection. It does not simulate a power failure.</p>
+<ul>
+<li>Plain Django locks and updates a row with JSON votes.</li>
+<li>Flowroom uses its Django integration, native quorum, receipts, assignment rows and definition snapshots. The host has already checked the vote before calling send. The permissive callback is only for this isolated fixture.</li>
+<li>Viewflow executes StartHandle, If, Handle and End against actual Process and Task records. Two sequential handles normalize to panel. The shared journal records who voted. Eligibility and voter uniqueness live in the host. There is no native competing human assignment or quorum test here.</li>
+</ul>
+<p>The models deliberately stop after sign-off. The full samples continue to reservation and confirmation. Escalation, rejection, authentication, UI, outbox delivery, migration, replay guarantees and concurrent voter authorization are outside this comparison. Native histories, savepoints, schema and SQL counts differ. SQLite does not enforce PostgreSQL row locks. Do not rank implementations from this runner or time its migrations, rollback probes or verification reads.</p>
+<p>The separate boundary tests exercise duplicate tick receipts, revoked prior votes, worker reconnection after delivery with a stable token, live lease exclusion and version pinning. External deduplication remains the handler's job. The SQLite connections act in sequence. Registering v2 tests coexistence, while explicit migration has separate engine tests.</p></section><section><h2>After sign-off only</h2>
+<p>Use an unprivileged user on a dedicated Linux host with space for temporary clusters, backups, logs and WAL. Review the selected workload and storage budget first. Use a fresh Bash shell at the exact committed revision for each group below. Repeat this setup per group. Save the printed directory even on failure. Record hardware, filesystem, available space, host isolation and deviations alongside the manifest.</p>
+<pre><code class="language-sh">set -euo pipefail
+out=$(mktemp -d &quot;$PWD/../flow-evidence.XXXXXXXX&quot;)
+echo &quot;$out&quot;
+git rev-parse HEAD &gt; &quot;$out/revision&quot;
+git archive HEAD | tar -x -C &quot;$out&quot;
+cd &quot;$out&quot;
+uv venv --python python env
+. env/bin/activate
+uv pip install -r requirements-postgres.txt -r requirements-comparison.txt
+uv pip freeze &gt; packages.txt
+python -VV &gt; interpreter.txt
+capture() {
+    local label=$1 rc=0
+    shift
+    printf '%q ' &quot;$@&quot; &gt; &quot;$label.command&quot;
+    &quot;$@&quot; &gt; &quot;$label.stdout&quot; 2&gt; &quot;$label.stderr&quot; || rc=$?
+    printf '%s\n' &quot;$rc&quot; &gt; &quot;$label.exit&quot;
+    return &quot;$rc&quot;
+}
+seal() {
+    find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum &gt; SHA256SUMS
+}
+trap seal EXIT
+</code></pre>
+<p>Exit the shell after each group to seal the directory. Preserve generated JSON, logs, manifests and checksums together, including partial outputs. Never reuse a directory for retries. The launchers use the pgserver package and disposable local clusters. Do not point scripts at a deployed database.</p>
+<h3>PostgreSQL correctness</h3>
+<pre><code class="language-sh">capture boundaries python cluster.py pg_boundaries
+capture approvals python cluster.py comparison
+grep '^\[&quot;' approvals.stdout &gt; approvals.jsonl
+cmp comparison/sqlite.jsonl approvals.jsonl
+</code></pre>
+<p>Require six passing PostgreSQL tests including one winner from two synchronized independent claimants. Inspect stderr and the complete server output. The comparison uses Django's PostgreSQL backend. The boundary tests use PostgresStore. Keep both sets of results separate.</p>
+<h3>Benchmarks</h3>
+<pre><code class="language-sh">capture standalone python -S performance.py
+</code></pre>
+<p>Keep perf-*.json. For a separate paired run, supply trusted unpacked baseline directories in M30 and M55 as absolute paths and record their exact revisions. Without those inputs skip this command.</p>
+<pre><code class="language-sh">test -d &quot;${M30:?}/flowroom&quot;
+test -d &quot;${M55:?}/flowroom&quot;
+capture paired python cluster.py paired &quot;$M30&quot; &quot;$M55&quot;
+</code></pre>
+<p>Retain paired.json with individual case samples and round WAL deltas. Check twelve measured rounds of 100 cases per domain and version, excluding warm-up. Report median round means and failures. The hardcoded M60 label identifies the current checkout in this script. Always attach its actual hash. A controlled three-framework benchmark still needs a separately reviewed measurement harness and workload.</p>
+<h3>Recovery and contention</h3>
+<pre><code class="language-sh">capture database python pg_lab.py
+capture race python cluster.py race
+capture faults python cluster.py faults
+capture resilience python cluster.py resilience
+capture replica python cluster.py replication
+</code></pre>
+<p>The first command includes broader measurements and dump/restore verification. Keep postgres.json, operations.json, restore.json, race.json, faults.json, resilience.json and replication.json. Verify delivery reconciliation after restore and inspect all exceptions. Temporary database files and dumps disappear on teardown. These scripts retain summaries where they do not emit individual events. Arrange additional instrumentation before launch if event-level evidence is required.</p>
+<h3>Endurance</h3>
+<p>Run each command with its own fresh setup. Never combine intervals.</p>
+<pre><code class="language-sh">capture qualification python endure.py qualification --attempts 1
+</code></pre>
+<pre><code class="language-sh">capture extended python endure.py soak --attempts 1
+</code></pre>
+<p>Pair qualification.json with qualification-journal.json and soak.json with endurance.json. Require a reconciled final segment of at least 14,400 or 43,200 seconds respectively and matching completed counts. Retain interrupted journals as incomplete. A missing output or failed command cannot establish qualification.</p></section></article><article id="p62"><section><h1>Flowroom guides</h1>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -4338,11 +4480,15 @@ flowroom verify order.json
 <td><a href="#p60">Release</a></td>
 </tr>
 <tr>
+<td>Compare persisted approvals</td>
+<td><a href="#p61">Comparison</a></td>
+</tr>
+<tr>
 <td>Keep an earlier approval definition</td>
-<td><a href="#p62">Legacy API</a></td>
+<td><a href="#p63">Legacy API</a></td>
 </tr>
 </tbody>
-</table></div></section></article><article id="p62"><section><h1>Flowroom · First response and quorum</h1>
+</table></div></section></article><article id="p63"><section><h1>Flowroom · First response and quorum</h1>
 <p>Place the flowroom folder on the Python path. These blocks run with Python 3.12 and the standard library. Only the optional runtime and models need Django. Run in one interpreter.</p>
 <p>Use your own branch condition. The maintenance supervisor wants intake, review and manager sign-off in sequence. A routine inspection can use either specialist. Urgent repairs require two of three.</p>
 <pre><code class="language-python">from flowroom.stages import Sequence, advance, everyone, first, quorum
@@ -4394,13 +4540,13 @@ class Repair(Workflow[str, Risk]):
 
 
 assert Repair.required(&quot;belt&quot;) == (&quot;inspector&quot;, &quot;manager&quot;)
-</code></pre></section></article><article id="p63"><section><h1>Evaluation boundaries</h1>
+</code></pre></section></article><article id="p64"><section><h1>Evaluation boundaries</h1>
 <p>Run local tools only on trusted workspaces. Documentation examples, test runners and baseline code execute Python. Studio is a local developer tool. Keep it on loopback and use sanitized histories. The example Django application and its database helper assume the supplied models and permission backend.</p>
 <p>Derive actor identity from an authenticated host. Filter objects and inboxes by tenant before authorization. Treat receipt keys as retry identifiers, never as proof of access. Restrict database access and protect backups, logs and exports under the same retention rules as active cases. Avoid facts caching for sensitive inputs.</p>
-<p>A private reporting channel and maintainer response policy have yet to be designated. For internal evaluation, report concerns privately to the project owner with a minimal sanitized reproduction. Keep sensitive information out of public issues.</p></section></article><article id="p64"><section><h1>Local development</h1>
+<p>A private reporting channel and maintainer response policy have yet to be designated. For internal evaluation, report concerns privately to the project owner with a minimal sanitized reproduction. Keep sensitive information out of public issues.</p></section></article><article id="p65"><section><h1>Local development</h1>
 <p>Use a disposable checkout with Python 3.12 or later. Start with python -S verify.py. For the optional matrix install requirements-dev.txt and the extras listed in docs/34-qualification.md. Run ruff format, ruff check . and python verify.py --full before sharing a change.</p>
 <p>Keep framework imports behind optional modules. Test public behavior using small deterministic cases, including failures and retries. Check both maintenance and procurement for changes to routing or persistence. Add a runnable chapter example, regenerate signatures with python -S reference.py and build the offline handbook with python make_guide.py. Update the expected example counts in verify.py only after checking the actual chapter breakdown.</p>
-<p>Avoid credentials, personal data and production databases. All performance claims should identify the fixture, engine, sample unit, query count and failure cases tested.</p></section></article><article id="p65"><section><h1>MIT License</h1>
+<p>Avoid credentials, personal data and production databases. All performance claims should identify the fixture, engine, sample unit, query count and failure cases tested.</p></section></article><article id="p66"><section><h1>MIT License</h1>
 <p>Copyright (c) 2026 Vasil Vangelovski</p>
 <p>Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

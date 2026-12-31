@@ -1,12 +1,15 @@
 """Cooperative admission and handler lifecycle. One store per thread."""
 
+from collections.abc import Callable, Container, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from threading import Event
 from time import time
+from typing import Any
 from uuid import uuid4
 
-from .graph import positive, require
+from .graph import Snapshot, positive, require
+from .store import Store
 
 DDL = (
     "CREATE TABLE IF NOT EXISTS fleet_clock(id INTEGER PRIMARY KEY,turn BIGINT NOT NULL)",
@@ -21,17 +24,17 @@ DDL = (
 class Fleet:
     """A store-scoped scheduler. Install once before starting threads."""
 
-    def __init__(self, store, *, install=True):
+    def __init__(self, store: Store, *, install: bool = True) -> None:
         self.store = store
         if install:
             with store._transaction():
                 for sql in DDL:
                     store.db.execute(sql)
 
-    def _lock(self):
+    def _lock(self) -> None:
         self.store.db.execute("UPDATE fleet_clock SET turn=turn+1 WHERE id=1")
 
-    def assign(self, run, tenant):
+    def assign(self, run: str, tenant: str) -> None:
         require(tenant.strip(), "Missing tenant")
         db = self.store
         with db._transaction():
@@ -47,7 +50,7 @@ class Fleet:
                     (run, tenant),
                 )
 
-    def join(self, name, now):
+    def join(self, name: str, now: int) -> tuple[str, str]:
         require(name.strip(), "Missing worker")
         epoch = uuid4().hex
         with self.store._transaction():
@@ -57,37 +60,47 @@ class Fleet:
             )
         return name, epoch
 
-    def pulse(self, member, now):
-        return self.store.db.execute(
-            "UPDATE fleet_workers SET at=? WHERE worker=? AND generation=? RETURNING draining",
-            (now, *member),
+    def pulse(self, member: tuple[str, str], now: int) -> tuple[int] | None:
+        with self.store._transaction():
+            return self._pulse(member, now)
+
+    def _pulse(self, member: tuple[str, str], now: int) -> tuple[int] | None:
+        # finish owns the transaction even before its first SQLite write.
+        row: tuple[int] | None = self.store.db.execute(
+            "UPDATE fleet_workers SET at=CASE WHEN at>? THEN at ELSE ? END WHERE worker=? AND generation=? RETURNING draining",
+            (now, now, *member),
         ).fetchone()
 
-    def drain(self, name):
-        self.store.db.execute("UPDATE fleet_workers SET draining=1 WHERE worker=?", (name,))
+        return row
 
-    def members(self):
-        return self.store.db.execute(
+    def drain(self, name: str) -> None:
+        with self.store._transaction():
+            self.store.db.execute("UPDATE fleet_workers SET draining=1 WHERE worker=?", (name,))
+
+    def members(self) -> list[tuple[str, int, int]]:
+        rows: list[tuple[str, int, int]] = self.store.db.execute(
             "SELECT worker,at,draining FROM fleet_workers ORDER BY worker"
         ).fetchall()
 
+        return rows
+
     def claim(
         self,
-        member,
-        handlers,
-        now,
+        member: tuple[str, str],
+        handlers: Container[str],
+        now: int,
         *,
-        lane="default",
-        lease=60,
-        versions=None,
-        per_flow=8,
-        per_tenant=4,
-    ):
+        lane: str = "default",
+        lease: int = 60,
+        versions: Container[tuple[str, int]] | None = None,
+        per_flow: int = 8,
+        per_tenant: int = 4,
+    ) -> dict[str, Any] | None:
         require(all(map(positive, (lease, per_flow, per_tenant))), "Invalid admission limits")
         db = self.store
         with db._transaction():
             self._lock()
-            row = self.pulse(member, now)
+            row = self._pulse(member, now)
             if not row or row[0]:
                 return None
             rows = db.db.execute(
@@ -129,9 +142,11 @@ class Fleet:
                             return job
         return None
 
-    def finish(self, member, job, *, now, success):
+    def finish(
+        self, member: tuple[str, str], job: Mapping[str, Any], *, now: int, success: bool
+    ) -> Snapshot:
         with self.store._transaction():
-            require(self.pulse(member, now), "Worker superseded")
+            require(self._pulse(member, now), "Worker superseded")
             require(
                 self.store.db.execute(
                     "SELECT 1 FROM fleet_delivery WHERE run=? AND path=? AND lease=? AND worker=? AND generation=?",
@@ -147,17 +162,17 @@ class Worker:
 
     def __init__(
         self,
-        factory,
-        handlers,
+        factory: Callable[[], Store],
+        handlers: Mapping[str, Callable[[str, int], object]],
         *,
-        name="worker",
-        concurrency=1,
-        queues=("default",),
-        clock=time,
-        tracer=None,
-        meter=None,
-        **limits,
-    ):
+        name: str = "worker",
+        concurrency: int = 1,
+        queues: Sequence[str] = ("default",),
+        clock: Callable[[], float] = time,
+        tracer: Any = None,
+        meter: Any = None,
+        **limits: Any,
+    ) -> None:
         require(
             positive(concurrency) and queues and handlers, "Supply slots, queues and handlers"
         )
@@ -167,14 +182,24 @@ class Worker:
         self.counter = meter.create_counter("flowroom.deliveries") if meter else None
         self.stopping = Event()
 
-    def stop(self):
+    def stop(self) -> None:
         self.stopping.set()
 
-    def run(self, *, once=False, idle=1, on_error=None):
+    def run(
+        self,
+        *,
+        once: bool = False,
+        idle: float = 1,
+        on_error: Callable[[Exception], object] | None = None,
+    ) -> int:
+        if self.stopping.is_set():
+            return 0
         with self.factory() as db:
             Fleet(db)
 
-        def serve(index):
+        def serve(index: int) -> int:
+            if self.stopping.is_set():
+                return 0
             with self.factory() as store:
                 fleet = Fleet(store, install=False)
                 member = fleet.join(f"{self.name}-{index}", int(self.clock()))
@@ -219,10 +244,11 @@ class Worker:
                     self.stop()
                     raise
                 finally:
-                    store.db.execute(
-                        "UPDATE fleet_workers SET draining=1 WHERE worker=? AND generation=?",
-                        member,
-                    )
+                    with store._transaction():
+                        store.db.execute(
+                            "UPDATE fleet_workers SET draining=1 WHERE worker=? AND generation=?",
+                            member,
+                        )
                 return count
 
         with ThreadPoolExecutor(max_workers=self.concurrency) as pool:

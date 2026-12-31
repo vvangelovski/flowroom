@@ -62,3 +62,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install '.[postgres]'
       - run: python pg_tests.py
+      - name: Check recovery and competing claims in a fresh database
+        run: |
+          python -c "import psycopg; psycopg.connect('', autocommit=True).execute('CREATE DATABASE boundaries')"
+          PGDATABASE=boundaries FLOW_LAB="$RUNNER_TEMP" python pg_boundaries.py

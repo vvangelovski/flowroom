@@ -40,6 +40,8 @@ assert db.metrics(9)["active_leases"] == 1
 
 Use a durable unique constraint at the destination in production. Claim identifiers change on redelivery.
 
+Pass the original job unchanged to settle, including on retries after a lost response. The activation token must be a positive integer. A Boolean or floating-point value equal to that integer now raises Conflict even when a settlement receipt exists. Preserve integer types in queues and serializers. Existing receipts need no conversion. If a retry conflicts, reconcile against the original claim and receiver record before trying again.
+
 ```python
 sent = set()
 sent.add((job["run"], job["token"]))
@@ -118,3 +120,5 @@ Use `flowroom.dispatch.pool` with a connection factory, a threading.Event as sto
 Pause writers before a restore. Keep destination deduplication records outside the restored database. Restore the complete database, reopen with the same pinned definitions and verify histories. Compare unsettled tokens against the external ledger. Reclaim expired leases only after reconciliation. Test the procedure with `python -S -m unittest tests.test_forty.Cases.test_restore`. This lab covers a local snapshot and a simulated destination.
 
 The isolated PostgreSQL lab also dumps the schema while two leases are active. It records simulated external receipts, restores the dump in a second database, reconciles both deliveries and replays every restored run. Reconcile is a read-only inspection. Revalidate the delivery token before any live settlement. A receipt lookup must be authoritative for the destination.
+
+A replay without a checkpoint must begin with a start event. If the first record contains a transition such as a tick instead, replay raises Conflict for the missing initial snapshot. Stop delivery for that case and compare the log against a trusted backup. Do not invent a start event or change historical command keys.

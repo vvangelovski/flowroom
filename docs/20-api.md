@@ -8,10 +8,10 @@ Generated from the supplied Python source. Run `python -S reference.py --check` 
 class Desk
     store: Store
     allowed: Callable[[str, str, str, str, str], bool]
-    check(self, actor, action, run, path, seat)
-    inbox(self, actor, seat, *, limit=100)
-    act(self, run, action, *, actor, path, seat, key, expected, now, **kwargs)
-    bulk(self, commands)
+    check(self, actor: str, action: str, run: str, path: str, seat: str) -> None
+    inbox(self, actor: str, seat: str, *, limit: int=100) -> list[tuple[str, str, int | None]]
+    act(self, run: str, action: str, *, actor: str, path: str, seat: str, key: str, expected: int, now: int, authorize_at: int | None=None, **kwargs: Any) -> Snapshot
+    bulk(self, commands: Iterable[Mapping[str, Any]]) -> Iterator[tuple[str, Snapshot | ValueError | PermissionError]]
 ```
 
 ## flowroom.analysis
@@ -140,7 +140,7 @@ class Dispatch
     pulse(self, worker: str, now: int) -> None
     stale(self, before: int)
     blocked(self)
-    claim(self, now: int, *, lease: int=60, limit: int=64)
+    claim(self, now: int, *, lease: int=60, limit: int=64) -> dict[str, Any] | None
     work(self, worker, handlers, *, clock=time, lease=60, jitter=0)
 pool(factory, handlers, *, lane='default', workers=4, stop, on_error, idle=1, prefix='worker', **options)
 ```
@@ -163,18 +163,18 @@ class DjangoWorkflow
 
 ```text
 class Fleet
-    __init__(self, store, *, install=True)
-    assign(self, run, tenant)
-    join(self, name, now)
-    pulse(self, member, now)
-    drain(self, name)
-    members(self)
-    claim(self, member, handlers, now, *, lane='default', lease=60, versions=None, per_flow=8, per_tenant=4)
-    finish(self, member, job, *, now, success)
+    __init__(self, store: Store, *, install: bool=True) -> None
+    assign(self, run: str, tenant: str) -> None
+    join(self, name: str, now: int) -> tuple[str, str]
+    pulse(self, member: tuple[str, str], now: int) -> tuple[int] | None
+    drain(self, name: str) -> None
+    members(self) -> list[tuple[str, int, int]]
+    claim(self, member: tuple[str, str], handlers: Container[str], now: int, *, lane: str='default', lease: int=60, versions: Container[tuple[str, int]] | None=None, per_flow: int=8, per_tenant: int=4) -> dict[str, Any] | None
+    finish(self, member: tuple[str, str], job: Mapping[str, Any], *, now: int, success: bool) -> Snapshot
 class Worker
-    __init__(self, factory, handlers, *, name='worker', concurrency=1, queues=('default',), clock=time, tracer=None, meter=None, **limits)
-    stop(self)
-    run(self, *, once=False, idle=1, on_error=None)
+    __init__(self, factory: Callable[[], Store], handlers: Mapping[str, Callable[[str, int], object]], *, name: str='worker', concurrency: int=1, queues: Sequence[str]=('default',), clock: Callable[[], float]=time, tracer: Any=None, meter: Any=None, **limits: Any) -> None
+    stop(self) -> None
+    run(self, *, once: bool=False, idle: float=1, on_error: Callable[[Exception], object] | None=None) -> int
 ```
 
 ## flowroom.graph
@@ -202,12 +202,12 @@ class Snapshot
     explain(self)
 class Flow
     __init__(self, name: str, version: int, start: str, **nodes)
-    load(cls, document)
+    load(cls, document: dict[str, object]) -> 'Flow'
     document(self)
     start(self, *, now: int=0, **facts) -> Snapshot
     apply(self, snapshot: Snapshot, action: str, *, now: int, path: str='', **args) -> Snapshot
     preview(self, snapshot: Snapshot, target, path: str)
-    migrate(self, snapshot, target, path, *, now, reason)
+    migrate(self, snapshot: Snapshot, target: 'Flow', path: str, *, now: int, reason: str) -> Snapshot
     upgrade_to(self, target)
     compile(self, *, cache_size: int=0)
     compare(self, other)
@@ -391,10 +391,10 @@ class Review
     require(self, count: int) -> Review
     distinct_departments(self) -> Review
     due_in(self, hours: int, *, escalate: str) -> Review
-    node(self, then: str, *, start: int=0, calendar: Calendar | None=None) -> dict
-    scheduled(self, then: str, *, start: int, calendar: Calendar | None=None, days: int=366) -> dict
-    desk(self, store, team: Team, directory: Directory, *, now: int, resolve=None) -> Desk
-    suggest(self, desk: Desk, run: str, path: str, seat: str, actors, *, load=None)
+    node(self, then: str, *, start: int=0, calendar: Calendar | None=None) -> dict[str, Any]
+    scheduled(self, then: str, *, start: int, calendar: Calendar | None=None, days: int=366) -> dict[str, Any]
+    desk(self, store: Store, team: Team, directory: Directory, *, now: int, resolve: Callable[[str, dict[str, Any], Directory], Container[str]] | None=None) -> Desk
+    suggest(self, desk: Desk, run: str, path: str, seat: str, actors: Iterable[str], *, load: Mapping[str, float] | None=None) -> str | None
 ```
 
 ## flowroom.rollout
@@ -468,33 +468,33 @@ expand_history(store, run)
 
 ```text
 class Store
-    __init__(self, path=':memory:')
-    close(self)
-    register(self, flow: Flow)
+    __init__(self, path: str | bytes | PathLike[str] | PathLike[bytes]=':memory:') -> None
+    close(self) -> None
+    register(self, flow: Flow) -> None
     get(self, run: str) -> Snapshot
-    start(self, run: str, flow: Flow, *, key: str='start', now: int=0, **facts) -> Snapshot
-    send(self, run: str, action: str, *, key: str, expected: int, now: int, **args) -> Snapshot
-    inbox(self, seat, *, limit=100)
-    case(self, run)
-    preview(self, plan, *, now: int, after: str='', limit: int=100)
-    reconcile(self, run: str, *, now: int, delivered)
-    pipeline(self, *, atomic: bool=True, limit: int=1000)
-    bulk(self, flow, records, **options)
-    batch(self, run, commands)
-    page(self, seat, *, after=None, limit=100)
-    inspect(self, run)
-    compaction_plan(self, run, *, checkpoint_every=100, retain_latest=1)
-    stream(self, run, *, after=0, page_size=256)
-    history(self, run)
-    replay(self, run, *, checkpoint=None)
-    sweep(self, now, *, limit=100)
-    due(self, now, limit=100)
-    claim(self, now, *, seconds=60, limit=100)
-    renew(self, job, *, now, seconds=60)
-    metrics(self, now)
-    prometheus(self, now)
-    trace(self, run)
-    settle(self, job, *, now, success, jitter=0)
+    start(self, run: str, flow: Flow, *, key: str='start', now: int=0, **facts: Any) -> Snapshot
+    send(self, run: str, action: str, *, key: str, expected: int, now: int, **args: Any) -> Snapshot
+    inbox(self, seat: str, *, limit: int=100) -> list[tuple[str, str, int | None]]
+    case(self, run: str) -> 'Case'
+    preview(self, plan: 'Upgrade', *, now: int, after: str='', limit: int=100) -> list[tuple[str, dict[str, Any]]]
+    reconcile(self, run: str, *, now: int, delivered: Callable[[str, int], object]) -> list[dict[str, Any]]
+    pipeline(self, *, atomic: bool=True, limit: int=1000) -> 'Pipeline'
+    bulk(self, flow: Flow, records: Iterable[tuple[str, dict[str, Any]]], **options: Any) -> Iterator[Snapshot | Exception]
+    batch(self, run: str, commands: Iterable[Mapping[str, Any]]) -> list[Snapshot]
+    page(self, seat: str, *, after: tuple[str, str, int | None] | None=None, limit: int=100) -> list[tuple[str, str, int | None]]
+    inspect(self, run: str) -> 'Footprint'
+    compaction_plan(self, run: str, *, checkpoint_every: int=100, retain_latest: int=1) -> 'Compaction'
+    stream(self, run: str, *, after: int=0, page_size: int=256) -> Iterator[tuple[str, dict[str, Any], Snapshot]]
+    history(self, run: str) -> list[tuple[str, dict[str, Any], Snapshot]]
+    replay(self, run: str, *, checkpoint: Snapshot | None=None) -> Snapshot
+    sweep(self, now: int, *, limit: int=100) -> list[str]
+    due(self, now: int, limit: int=100) -> list[str]
+    claim(self, now: int, *, seconds: int=60, limit: int=100) -> dict[str, Any] | None
+    renew(self, job: Mapping[str, Any], *, now: int, seconds: int=60) -> Snapshot
+    metrics(self, now: int) -> dict[str, int]
+    prometheus(self, now: int) -> str
+    trace(self, run: str) -> list[dict[str, Any]]
+    settle(self, job: Mapping[str, Any], *, now: int, success: bool, jitter: int=0) -> Snapshot
 ```
 
 ## flowroom.testing

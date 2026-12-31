@@ -18,6 +18,8 @@ flowroom verify order.json
 
 Run this outside the source checkout. A nonzero verification result requires reading the reported property and bounds. An incomplete search leaves the answer open. See [witnesses](37-witnesses.md).
 
+For the bundled procurement fixture the verifier exits 1. Compensation is proven, the deadline rule is violated and progress is inconclusive. Use `flowroom check order.json` for a topology check.
+
 ## Compatibility contract
 
 Treat exported names in [the reference](07-reference.md) as the review surface. Pin the exact alpha while evaluating. Internal modules, experimental tooling and serialized formats may change between alphas. Preserve the old interpreter, package and definitions until you have checked restored histories. Never edit a published definition in place. Increment its version and review proposed stage mappings.

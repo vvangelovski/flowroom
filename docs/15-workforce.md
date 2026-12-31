@@ -73,9 +73,25 @@ assert not team.queue(db, "A", now=3)
 
 ## Release an assignment
 
-When coverage expires a supervisor can clear the unvoted seat.
+When coverage expires a supervisor can clear the unvoted seat. D still owns the assignment, but cannot vote at second 10. The earlier desk also denies a retry of the transfer because its target is no longer eligible.
 
 ```python
+try:
+    desk.act(
+        "M", "vote", actor="D", path="routine", seat="safety", key="late", expected=3, now=10
+    )
+except PermissionError:
+    assert db.get("M").revision == 3
+else:
+    raise AssertionError("Expired cover accepted")
+
+try:
+    desk.act(action="delegate", to="D", reason="coverage", authorize_at=10, **transfer)
+except PermissionError:
+    assert db.get("M").revision == 3
+else:
+    raise AssertionError("Expired delegate received a receipt")
+
 later = team.desk(db, now=10)
 release = args | dict(actor="lead", key="clear", expected=3, now=10)
 assert later.act(action="release", reason="leave ended", **release).revision == 4
@@ -93,6 +109,16 @@ assert results["A"].pending == ("sign",)
 assert not later.inbox("A", "manager") and later.inbox("M", "manager")
 db.close()
 ```
+
+## Bind decisions to the correct time
+
+The host supplies nonnegative integer UTC seconds from a trusted clock. Cover includes its start and excludes its end. For a new command set `now` to the current decision time. Team and Review desks recheck the caller, a proposed delegate and, on a fresh vote, earlier voters on that active task. A retained desk cannot move the policy clock behind its construction time or the stored case clock. A new command with an older timestamp conflicts if the actor is otherwise eligible.
+
+For a lost response keep the original command, key, revision and `now`. Supply the current decision time as `authorize_at`, or build a fresh desk with that time. The later time is for authorization only and must be at least the original command time. Only an old revision may use a later decision time. Access denial can prevent retrieval of a previously successful receipt. An identical request repeated with both the original desk and original time supplies no evidence that real time has passed. No wall clock is read automatically.
+
+Build a new desk for each request with the current roster, supervisor list, directory and policy. Inbox, suggestion and direct permission reads use the desk's construction time. A retained desk cannot discover a replacement Team or Directory. Custom Desk callbacks still own their policy clock. External policy updates and store writes do not share a lock. A host requiring atomic revocation must coordinate them in a shared transaction.
+
+Expiry leaves ownership intact. Have a supervisor release an unvoted seat or withdraw a revoked vote from an active panel, record the reason, then reload the revision. Reconcile already completed approvals separately. Never bypass denial by resending through the trusted Store API.
 
 ## Limits
 
