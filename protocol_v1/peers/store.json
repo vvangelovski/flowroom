@@ -1,0 +1,298 @@
+[
+  {
+    "artifact": null,
+    "case": "intent_only",
+    "event": null,
+    "intent": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "settled": false,
+    "verdict": "pending"
+  },
+  {
+    "artifact": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "case": "published",
+    "event": null,
+    "intent": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "settled": false,
+    "verdict": "pending"
+  },
+  {
+    "artifact": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "case": "appended",
+    "event": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "intent": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "settled": false,
+    "verdict": "pending"
+  },
+  {
+    "artifact": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "case": "complete",
+    "event": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "intent": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "settled": true,
+    "verdict": "verified"
+  },
+  {
+    "artifact": {
+      "fence": 2,
+      "key": "case-7",
+      "op": "r2",
+      "revision": 2,
+      "sha256": "f44e64e75f3948e9f73f8dfa94721c4ce8cbb4f265c4790c702b2d41cfbf2753",
+      "size": 4,
+      "tenant": "east",
+      "v": 1
+    },
+    "case": "split",
+    "event": {
+      "fence": 2,
+      "key": "case-7",
+      "op": "r3",
+      "revision": 2,
+      "sha256": "be9d587defa1f0c09ef49eb17e206983a5f8f8289e4281860bd0ee5a19592c67",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "intent": {
+      "fence": 2,
+      "key": "case-7",
+      "op": "r2",
+      "revision": 2,
+      "sha256": "f44e64e75f3948e9f73f8dfa94721c4ce8cbb4f265c4790c702b2d41cfbf2753",
+      "size": 4,
+      "tenant": "east",
+      "v": 1
+    },
+    "settled": true,
+    "verdict": "quarantine"
+  },
+  {
+    "artifact": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "case": "lost_event",
+    "event": null,
+    "intent": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "settled": true,
+    "verdict": "quarantine"
+  },
+  {
+    "artifact": null,
+    "case": "lost_artifact",
+    "event": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "intent": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "settled": true,
+    "verdict": "quarantine"
+  },
+  {
+    "artifact": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r2",
+      "revision": 2,
+      "sha256": "f44e64e75f3948e9f73f8dfa94721c4ce8cbb4f265c4790c702b2d41cfbf2753",
+      "size": 4,
+      "tenant": "east",
+      "v": 1
+    },
+    "case": "stale",
+    "event": null,
+    "intent": {
+      "fence": 2,
+      "key": "case-7",
+      "op": "r2",
+      "revision": 2,
+      "sha256": "f44e64e75f3948e9f73f8dfa94721c4ce8cbb4f265c4790c702b2d41cfbf2753",
+      "size": 4,
+      "tenant": "east",
+      "v": 1
+    },
+    "settled": false,
+    "verdict": "quarantine"
+  },
+  {
+    "artifact": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "case": "wrong_tenant",
+    "event": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "west",
+      "v": 1
+    },
+    "intent": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "settled": true,
+    "verdict": "quarantine"
+  },
+  {
+    "artifact": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 6,
+      "tenant": "east",
+      "v": 1
+    },
+    "case": "corrupt",
+    "event": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "intent": {
+      "fence": 1,
+      "key": "case-7",
+      "op": "r1",
+      "revision": 1,
+      "sha256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8",
+      "size": 5,
+      "tenant": "east",
+      "v": 1
+    },
+    "settled": true,
+    "verdict": "quarantine"
+  }
+]

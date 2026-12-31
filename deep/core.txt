@@ -1,0 +1,32 @@
+selfcheck 2 ccf2732a93d8cd466cb85f2372cfcdd5b56ce303f3a972e9c52dbc43396655cc
+approval 109 3a5f00bdc5dc4b5b0e033ae3f7bd3bd25d9c38532589af1b55abf23f61cdce96
+[('maintenance', False, [('routine', None)], 1, 1, True, 'violated', 'inconclusive'), ('maintenance', False, [('routine', None)], 32, 21, True, 'violated', 'inconclusive'), ('maintenance', True, [('panel', 86400), ('escalate', None), ('panel', 172800), ('escalate', None), ('panel', 259200)], 1, 1, True, 'inconclusive', 'inconclusive'), ('maintenance', True, [('panel', 86400), ('escalate', None), ('panel', 172800), ('escalate', None), ('panel', 259200)], 32, 32, True, 'violated', 'inconclusive'), ('procurement', False, [('routine', None)], 1, 1, True, 'violated', 'inconclusive'), ('procurement', False, [('routine', None)], 32, 21, True, 'violated', 'inconclusive'), ('procurement', True, [('panel', 86400), ('escalate', None), ('panel', 172800), ('escalate', None), ('panel', 259200)], 1, 1, True, 'inconclusive', 'inconclusive'), ('procurement', True, [('panel', 86400), ('escalate', None), ('panel', 172800), ('escalate', None), ('panel', 259200)], 32, 32, True, 'violated', 'inconclusive')]
+deadline 8 9f60a5476ec52c2e10711282502eff8cd5795445c6507041ca86d8dbd36094a0
+[('D', False, 'PermissionError'), ('D', True, ('sign',)), ('B', False, 'PermissionError'), ('C', False, ('sign',))]
+authority 4 c3c59f17413c0d16f9e21d8b84d5f885d67bac5bb88fc92fc6ec3666c74d094a
+delivery 3 e26d52d30e70596f73adeafc948796acb050416ef3eab29eb3e33ca4d90539bb
+migration 7 4cfe6c0b0e2fa10b3aaa75f0f20ed6bf5e5ca875ca60b0db3205ea1632e0b4fe
+inventory 401 c073ed746147da751d772175fcb5163f437cf61be167c9b9d8251f18226e181c
+prefix 3 d11eaab8310962566561010ee2d385881920d979d6fce0e90553a1b04090f0df
+rosters 67 8aab966a1e00e72b2062c408162f0620b114cc92ff85c368017c5d1943f2ff2e
+key collision timer/1 Command key reused running 1
+timer 2 bd2f06d3326940526944aaec13026bb46741231f89eedb5141a8c08b6734e530
+truth 9 70e2c1eff57b7d20d3e9640f023491369d89a594dd871516cc8605dc7f869a84
+resource 69 bb4f38a56a4396ec8da57cdebc00e8f0a31d7118535994eae0d1208182f8da72
+[('ordinary', 0, ('ok', 'completed', 3)), ('ordinary', 1, ('ok', 'completed', 3)), ('settle/2', 0, ('Conflict', 'running', 2)), ('settle/2', 1, ('Conflict', 'running', 2)), ('a', ('running', 'running')), ('b', ('completed', 'running'))]
+collisions 6 34b2dfd7aaa0dcf3be30381882b2779ec8cb53fa3a05637a3a71a2c39147d7e8
+[(False, False, 'original'), (False, True, 'original'), (True, False, 'original'), (True, True, 'PermissionError')]
+duplicate 4 2b515e72d540d2ba94b45d0bd2e12c393605c894922a5c52c9ace8aa8c08bf18
+[(False, False, (False, 'completed'), 'bounded', 14), (False, True, (True, 'response'), 'inconclusive', 34), (True, False, (True, 'panel'), 'inconclusive', 46), (True, True, (True, 'panel'), 'inconclusive', 64)]
+loops 4 58631dd51a2d7f1c5a436aec21beb3b7facf5ed1df811140789ad1af946f6f8a
+enterprise 8 e51b465b95c50577817d0f101777f8d033631ec4be571a4eaeba2e33cbb86b21
+handler 2 6c9a2373c7e868532b4a0269a00da36fe99c79d1377aab87718659d886bc27e8
+join 16 cd76412681dda4af14a8ad7e574362d602831e23bf225eece12c4c83ce96133e
+renew 4 90116c1fc4ef5aad1c6ae2640f2a1bf69e2d0f7142b98e0f5f872b380dd80028
+[('only', 'proven', 'violated', 'running'), ('both', 'proven', 'bounded', 'completed'), ('temporary', 'proven', 'violated', 'completed')]
+policy 3 3e55fb9d28e325840d60150acc93ae0fbc7dbd27e17b26bf84870409af55ce45
+prefixes 6 dd41b6fba5e8943d8d25db014b2b84f53e8ac15ab56c1b7767fbe9472fd04ed6
+chapters 4 6fd9cdad86e83fe63f71088afaf3334de26c802823ac7f78caaef71be173c239
+fleet 4 606280cc6feda5229be3d647fd0cc18d48c2a5d46cc9475c1b383a50c7df163a
+queue 1 7e0b3fa272eb57b0d0469354bf628710d7879e01200eeabe7d9acc8968911a9a
+interrupted 3 4cae6d3edff713bf7df3cde9a47d55c21d8444264cc44b9d869bfa94fb00f406

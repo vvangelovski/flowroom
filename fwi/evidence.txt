@@ -1,0 +1,27 @@
+peers: pinned origins, divergent value forks, restore, corruption, MemoryStore/SQLite parity
+visibility: early ack quarantined, guarded fixed point
+cut before publish visible stable 4
+cut published append visible stable 5
+cut mid append visible stable 4
+cut appended settle visible stable 4
+cut checked settle visible stable 4
+cut advanced visible visible stable 3
+races: single lease, stale fenced, one CAS winner per journal, repairers converge
+retries: exhausted blocked, denied unchanged, cancelled orphan held with audit
+reconciliation: ten faults held twice, split winners, missing pin and workflow gap rejected
+rollback: type mutant denied, raw r1 reused after restore, surviving event collides, intent replay safe
+last-check mutant: loss before settlement accepted by workflow, live reader quarantines
+maintenance happy completed
+maintenance gap completed
+maintenance duplicate completed
+maintenance replace completed
+maintenance restart completed
+maintenance cancel cancelled
+maintenance undo cancelled
+procurement happy completed
+procurement gap completed
+procurement duplicate completed
+procurement replace completed
+procurement restart completed
+procurement cancel cancelled
+procurement undo cancelled
