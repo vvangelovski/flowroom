@@ -1,0 +1,6 @@
+different rejection maintenance-routineinvalid ('manager',) Flowroom PermissionError Conflict
+different rejection procurement-routineinvalid ('buyer',) Flowroom PermissionError Conflict
+parity 24 19a7cfa453b3f8fcf14e9c013ab0d0099192241a7b329942554c649b2d90d761
+revoked 4 9149ac96e0e722c5d8191410288b03e2dcd9018b0f618305acba6b90e5341e09
+atomic 4 6e1367b4c5f3de4cc116aeb43a23c9ef9d34423ed2835a8914c99f908b6fab5a
+rollback 6 87f1e990fa903d3ceb5be8ff20e7181122c5023bba5da398fff298975d450f48

@@ -1,0 +1,440 @@
+source	line	format	status
+README.md	19	inline	review per command
+README.md	50	inline	review per command
+README.md	69	inline	review per command
+README.md	15	sh	syntax only
+README.md	25	python	chapter passed
+docs/01-graphs.md	9	python	chapter passed
+docs/01-graphs.md	28	python	chapter passed
+docs/01-graphs.md	42	python	chapter passed
+docs/01-graphs.md	52	python	chapter passed
+docs/01-graphs.md	86	python	chapter passed
+docs/02-procurement.md	7	python	chapter passed
+docs/02-procurement.md	29	python	chapter passed
+docs/02-procurement.md	57	python	chapter passed
+docs/03-operations.md	7	python	chapter passed
+docs/03-operations.md	23	python	chapter passed
+docs/03-operations.md	44	python	chapter passed
+docs/03-operations.md	76	python	chapter passed
+docs/04-migrations.md	7	python	chapter passed
+docs/04-migrations.md	31	python	chapter passed
+docs/04-migrations.md	58	python	chapter passed
+docs/05-django.md	3	inline	review per command
+docs/05-django.md	7	inline	review per command
+docs/05-django.md	167	inline	review per command
+docs/05-django.md	9	python	chapter passed
+docs/05-django.md	34	python	chapter passed
+docs/05-django.md	68	python	chapter passed
+docs/05-django.md	95	python	chapter passed
+docs/05-django.md	129	python	chapter passed
+docs/05-django.md	146	python	chapter passed
+docs/05-django.md	169	python	chapter passed
+docs/06-tools.md	5	inline	review per command
+docs/06-tools.md	42	inline	review per command
+docs/06-tools.md	43	inline	review per command
+docs/06-tools.md	44	inline	review per command
+docs/06-tools.md	45	inline	review per command
+docs/06-tools.md	69	inline	review per command
+docs/06-tools.md	17	python	deferred threads
+docs/06-tools.md	32	sh	syntax only
+docs/06-tools.md	51	python	deferred threads
+docs/08-postgres.md	7	inline	review per command
+docs/08-postgres.md	9	python	deferred PostgreSQL
+docs/09-async.md	5	python	deferred async worker
+docs/10-joins.md	5	python	chapter passed
+docs/10-joins.md	28	python	chapter passed
+docs/11-interchange.md	3	inline	review per command
+docs/11-interchange.md	5	python	chapter passed
+docs/11-interchange.md	18	sh	syntax only
+docs/12-operations.md	41	inline	review per command
+docs/12-operations.md	5	python	chapter passed
+docs/13-history.md	9	python	chapter passed
+docs/13-history.md	22	python	chapter passed
+docs/13-history.md	34	python	chapter passed
+docs/13-history.md	44	python	chapter passed
+docs/13-history.md	53	python	chapter passed
+docs/13-history.md	63	python	chapter passed
+docs/13-history.md	73	python	chapter passed
+docs/13-history.md	87	python	chapter passed
+docs/14-upgrades.md	9	python	chapter passed
+docs/14-upgrades.md	33	python	chapter passed
+docs/14-upgrades.md	46	python	chapter passed
+docs/14-upgrades.md	60	python	chapter passed
+docs/14-upgrades.md	72	python	chapter passed
+docs/14-upgrades.md	81	python	chapter passed
+docs/14-upgrades.md	94	python	chapter passed
+docs/14-upgrades.md	110	python	chapter passed
+docs/15-workforce.md	9	python	chapter passed
+docs/15-workforce.md	24	python	chapter passed
+docs/15-workforce.md	38	python	chapter passed
+docs/15-workforce.md	49	python	chapter passed
+docs/15-workforce.md	58	python	chapter passed
+docs/15-workforce.md	68	python	chapter passed
+docs/15-workforce.md	78	python	chapter passed
+docs/15-workforce.md	88	python	chapter passed
+docs/16-delivery.md	118	inline	review per command
+docs/16-delivery.md	9	python	chapter passed
+docs/16-delivery.md	22	python	chapter passed
+docs/16-delivery.md	32	python	chapter passed
+docs/16-delivery.md	43	python	chapter passed
+docs/16-delivery.md	55	python	chapter passed
+docs/16-delivery.md	65	python	chapter passed
+docs/16-delivery.md	82	python	chapter passed
+docs/16-delivery.md	103	python	chapter passed
+docs/17-scenarios.md	96	inline	review per command
+docs/17-scenarios.md	9	python	chapter passed
+docs/17-scenarios.md	22	python	chapter passed
+docs/17-scenarios.md	31	python	chapter passed
+docs/17-scenarios.md	40	python	chapter passed
+docs/17-scenarios.md	49	python	chapter passed
+docs/17-scenarios.md	58	python	chapter passed
+docs/17-scenarios.md	69	python	chapter passed
+docs/17-scenarios.md	81	python	chapter passed
+docs/18-exchange.md	9	python	chapter passed
+docs/18-exchange.md	22	python	chapter passed
+docs/18-exchange.md	33	python	chapter passed
+docs/18-exchange.md	42	python	chapter passed
+docs/18-exchange.md	58	python	chapter passed
+docs/18-exchange.md	70	python	chapter passed
+docs/18-exchange.md	79	python	chapter passed
+docs/18-exchange.md	91	python	chapter passed
+docs/19-ports.md	9	python	chapter passed
+docs/19-ports.md	28	python	chapter passed
+docs/19-ports.md	45	python	chapter passed
+docs/19-ports.md	56	python	chapter passed
+docs/19-ports.md	67	python	chapter passed
+docs/19-ports.md	83	python	chapter passed
+docs/19-ports.md	95	python	chapter passed
+docs/19-ports.md	107	python	chapter passed
+docs/20-api.md	3	inline	review per command
+docs/20-api.md	7	text	reference only
+docs/20-api.md	19	text	reference only
+docs/20-api.md	39	text	reference only
+docs/20-api.md	60	text	reference only
+docs/20-api.md	73	text	reference only
+docs/20-api.md	80	text	reference only
+docs/20-api.md	89	text	reference only
+docs/20-api.md	103	text	reference only
+docs/20-api.md	134	text	reference only
+docs/20-api.md	150	text	reference only
+docs/20-api.md	164	text	reference only
+docs/20-api.md	182	text	reference only
+docs/20-api.md	227	text	reference only
+docs/20-api.md	246	text	reference only
+docs/20-api.md	253	text	reference only
+docs/20-api.md	284	text	reference only
+docs/20-api.md	293	text	reference only
+docs/20-api.md	301	text	reference only
+docs/20-api.md	329	text	reference only
+docs/20-api.md	341	text	reference only
+docs/20-api.md	351	text	reference only
+docs/20-api.md	369	text	reference only
+docs/20-api.md	379	text	reference only
+docs/20-api.md	402	text	reference only
+docs/20-api.md	425	text	reference only
+docs/20-api.md	440	text	reference only
+docs/20-api.md	448	text	reference only
+docs/20-api.md	469	text	reference only
+docs/20-api.md	502	text	reference only
+docs/20-api.md	529	text	reference only
+docs/20-api.md	555	text	reference only
+docs/20-api.md	580	text	reference only
+docs/21-pipelines.md	9	python	chapter passed
+docs/21-pipelines.md	25	python	chapter passed
+docs/21-pipelines.md	37	python	chapter passed
+docs/21-pipelines.md	52	python	chapter passed
+docs/21-pipelines.md	64	python	chapter passed
+docs/22-ingestion.md	9	python	deferred adaptive ingestion
+docs/22-ingestion.md	29	python	deferred adaptive ingestion
+docs/22-ingestion.md	39	python	deferred adaptive ingestion
+docs/22-ingestion.md	49	python	deferred adaptive ingestion
+docs/22-ingestion.md	61	python	deferred adaptive ingestion
+docs/23-compaction.md	9	python	chapter passed
+docs/23-compaction.md	35	python	chapter passed
+docs/23-compaction.md	44	python	chapter passed
+docs/23-compaction.md	54	python	chapter passed
+docs/23-compaction.md	66	python	chapter passed
+docs/24-archives.md	9	python	chapter passed
+docs/24-archives.md	24	python	chapter passed
+docs/24-archives.md	34	python	chapter passed
+docs/24-archives.md	46	python	chapter passed
+docs/24-archives.md	60	python	chapter passed
+docs/25-deployment.md	84	inline	review per command
+docs/25-deployment.md	9	python	deferred reconnect drill
+docs/25-deployment.md	30	python	deferred reconnect drill
+docs/25-deployment.md	40	python	deferred reconnect drill
+docs/25-deployment.md	54	python	deferred reconnect drill
+docs/25-deployment.md	65	python	deferred reconnect drill
+docs/26-events.md	9	python	chapter passed
+docs/26-events.md	27	python	chapter passed
+docs/26-events.md	39	python	chapter passed
+docs/26-events.md	49	python	chapter passed
+docs/26-events.md	62	python	chapter passed
+docs/27-boundaries.md	9	python	chapter passed
+docs/27-boundaries.md	28	python	chapter passed
+docs/27-boundaries.md	38	python	chapter passed
+docs/27-boundaries.md	56	python	chapter passed
+docs/27-boundaries.md	71	python	chapter passed
+docs/28-analysis.md	9	python	chapter passed
+docs/28-analysis.md	31	python	chapter passed
+docs/28-analysis.md	41	python	chapter passed
+docs/28-analysis.md	50	python	chapter passed
+docs/28-analysis.md	62	python	chapter passed
+docs/29-review.md	9	python	chapter passed
+docs/29-review.md	23	python	chapter passed
+docs/29-review.md	37	python	chapter passed
+docs/29-review.md	50	python	chapter passed
+docs/29-review.md	68	python	chapter passed
+docs/29-review.md	81	python	chapter passed
+docs/30-operations.md	70	inline	review per command
+docs/30-operations.md	9	python	chapter passed
+docs/30-operations.md	25	python	chapter passed
+docs/30-operations.md	36	python	chapter passed
+docs/30-operations.md	47	python	chapter passed
+docs/30-operations.md	59	python	chapter passed
+docs/31-projections.md	9	python	chapter passed
+docs/31-projections.md	25	python	chapter passed
+docs/31-projections.md	43	python	chapter passed
+docs/31-projections.md	53	python	chapter passed
+docs/31-projections.md	63	python	chapter passed
+docs/32-delivery.md	9	python	deferred delivery adapter
+docs/32-delivery.md	23	python	deferred delivery adapter
+docs/32-delivery.md	40	python	deferred delivery adapter
+docs/32-delivery.md	53	python	deferred delivery adapter
+docs/32-delivery.md	63	python	deferred delivery adapter
+docs/33-release.md	74	inline	review per command
+docs/33-release.md	120	inline	review per command
+docs/33-release.md	9	python	deferred release scale
+docs/33-release.md	26	python	deferred release scale
+docs/33-release.md	42	python	deferred release scale
+docs/33-release.md	53	python	deferred release scale
+docs/33-release.md	63	python	deferred release scale
+docs/33-release.md	84	python	deferred release scale
+docs/33-release.md	126	python	deferred release scale
+docs/34-qualification.md	11	inline	review per command
+docs/34-qualification.md	12	inline	review per command
+docs/34-qualification.md	13	inline	review per command
+docs/34-qualification.md	14	inline	review per command
+docs/34-qualification.md	15	inline	review per command
+docs/34-qualification.md	16	inline	review per command
+docs/34-qualification.md	17	inline	review per command
+docs/34-qualification.md	18	inline	review per command
+docs/34-qualification.md	21	inline	review per command
+docs/34-qualification.md	40	inline	review per command
+docs/34-qualification.md	64	inline	review per command
+docs/34-qualification.md	27	sh	syntax only
+docs/34-qualification.md	44	sh	syntax only
+docs/34-qualification.md	70	sh	syntax only
+docs/35-verification.md	9	python	chapter passed
+docs/35-verification.md	22	python	chapter passed
+docs/35-verification.md	32	python	chapter passed
+docs/35-verification.md	45	python	chapter passed
+docs/35-verification.md	54	python	chapter passed
+docs/35-verification.md	64	python	chapter passed
+docs/35-verification.md	72	python	chapter passed
+docs/36-boundaries.md	9	python	chapter passed
+docs/36-boundaries.md	36	python	chapter passed
+docs/36-boundaries.md	46	python	chapter passed
+docs/36-boundaries.md	54	python	chapter passed
+docs/36-boundaries.md	63	python	chapter passed
+docs/36-boundaries.md	72	python	chapter passed
+docs/36-boundaries.md	81	python	chapter passed
+docs/37-witnesses.md	9	python	chapter passed
+docs/37-witnesses.md	22	python	chapter passed
+docs/37-witnesses.md	32	python	chapter passed
+docs/37-witnesses.md	42	python	chapter passed
+docs/37-witnesses.md	58	python	chapter passed
+docs/37-witnesses.md	72	python	chapter passed
+docs/37-witnesses.md	81	python	chapter passed
+docs/38-shadow.md	9	python	chapter passed
+docs/38-shadow.md	26	python	chapter passed
+docs/38-shadow.md	38	python	chapter passed
+docs/38-shadow.md	47	python	chapter passed
+docs/38-shadow.md	56	python	chapter passed
+docs/38-shadow.md	65	python	chapter passed
+docs/38-shadow.md	74	python	chapter passed
+docs/39-canary.md	9	python	chapter passed
+docs/39-canary.md	29	python	chapter passed
+docs/39-canary.md	39	python	chapter passed
+docs/39-canary.md	49	python	chapter passed
+docs/39-canary.md	59	python	chapter passed
+docs/39-canary.md	69	python	chapter passed
+docs/39-canary.md	78	python	chapter passed
+docs/40-conflicts.md	9	python	chapter passed
+docs/40-conflicts.md	25	python	chapter passed
+docs/40-conflicts.md	43	python	chapter passed
+docs/40-conflicts.md	52	python	chapter passed
+docs/40-conflicts.md	61	python	chapter passed
+docs/40-conflicts.md	71	python	chapter passed
+docs/40-conflicts.md	81	python	chapter passed
+docs/41-fleet.md	9	python	deferred fleet
+docs/41-fleet.md	25	python	deferred fleet
+docs/41-fleet.md	34	python	deferred fleet
+docs/41-fleet.md	43	python	deferred fleet
+docs/41-fleet.md	53	python	deferred fleet
+docs/41-fleet.md	63	python	deferred fleet
+docs/41-fleet.md	73	python	deferred fleet
+docs/42-workers.md	9	python	deferred thread worker
+docs/42-workers.md	31	python	deferred thread worker
+docs/42-workers.md	46	python	deferred thread worker
+docs/42-workers.md	63	python	deferred thread worker
+docs/42-workers.md	74	python	deferred thread worker
+docs/42-workers.md	93	python	deferred thread worker
+docs/42-workers.md	103	python	deferred thread worker
+docs/43-fencing.md	9	python	deferred fencing
+docs/43-fencing.md	25	python	deferred fencing
+docs/43-fencing.md	34	python	deferred fencing
+docs/43-fencing.md	44	python	deferred fencing
+docs/43-fencing.md	57	python	deferred fencing
+docs/43-fencing.md	67	python	deferred fencing
+docs/43-fencing.md	76	python	deferred fencing
+docs/44-case.md	9	python	chapter passed
+docs/44-case.md	23	python	chapter passed
+docs/44-case.md	32	python	chapter passed
+docs/44-case.md	41	python	chapter passed
+docs/44-case.md	49	python	chapter passed
+docs/44-case.md	58	python	chapter passed
+docs/44-case.md	68	python	chapter passed
+docs/45-inspection.md	3	inline	review per command
+docs/45-inspection.md	76	inline	review per command
+docs/45-inspection.md	9	python	chapter passed
+docs/45-inspection.md	36	python	chapter passed
+docs/45-inspection.md	45	python	chapter passed
+docs/45-inspection.md	53	python	chapter passed
+docs/45-inspection.md	63	python	chapter passed
+docs/45-inspection.md	78	python	chapter passed
+docs/45-inspection.md	91	python	chapter passed
+docs/46-plans.md	7	python	chapter passed
+docs/46-plans.md	17	python	chapter passed
+docs/46-plans.md	24	python	chapter passed
+docs/46-plans.md	31	python	chapter passed
+docs/46-plans.md	37	python	chapter passed
+docs/46-plans.md	43	python	chapter passed
+docs/46-plans.md	56	python	chapter passed
+docs/46-plans.md	63	python	chapter passed
+docs/46-plans.md	70	python	chapter passed
+docs/46-plans.md	76	python	chapter passed
+docs/47-cache.md	7	python	chapter passed
+docs/47-cache.md	16	python	chapter passed
+docs/47-cache.md	23	python	chapter passed
+docs/47-cache.md	30	python	chapter passed
+docs/47-cache.md	36	python	chapter passed
+docs/47-cache.md	42	python	chapter passed
+docs/47-cache.md	49	python	chapter passed
+docs/47-cache.md	56	python	chapter passed
+docs/47-cache.md	63	python	chapter passed
+docs/47-cache.md	69	python	chapter passed
+docs/48-fluent.md	7	python	chapter passed
+docs/48-fluent.md	22	python	chapter passed
+docs/48-fluent.md	29	python	chapter passed
+docs/48-fluent.md	36	python	chapter passed
+docs/48-fluent.md	43	python	chapter passed
+docs/48-fluent.md	49	python	chapter passed
+docs/48-fluent.md	56	python	chapter passed
+docs/48-fluent.md	63	python	chapter passed
+docs/48-fluent.md	70	python	chapter passed
+docs/48-fluent.md	79	python	chapter passed
+docs/49-duration.md	7	python	chapter passed
+docs/49-duration.md	15	python	chapter passed
+docs/49-duration.md	22	python	chapter passed
+docs/49-duration.md	28	python	chapter passed
+docs/49-duration.md	39	python	chapter passed
+docs/49-duration.md	46	python	chapter passed
+docs/49-duration.md	54	python	chapter passed
+docs/49-duration.md	61	python	chapter passed
+docs/49-duration.md	67	python	chapter passed
+docs/49-duration.md	74	python	chapter passed
+docs/50-witness.md	7	python	chapter passed
+docs/50-witness.md	22	python	chapter passed
+docs/50-witness.md	29	python	chapter passed
+docs/50-witness.md	36	python	chapter passed
+docs/50-witness.md	43	python	chapter passed
+docs/50-witness.md	49	python	chapter passed
+docs/50-witness.md	57	python	chapter passed
+docs/50-witness.md	64	python	chapter passed
+docs/50-witness.md	70	python	chapter passed
+docs/50-witness.md	77	python	chapter passed
+docs/51-quorum.md	7	python	chapter passed
+docs/51-quorum.md	15	python	chapter passed
+docs/51-quorum.md	22	python	chapter passed
+docs/51-quorum.md	30	python	chapter passed
+docs/51-quorum.md	36	python	chapter passed
+docs/51-quorum.md	44	python	chapter passed
+docs/51-quorum.md	50	python	chapter passed
+docs/51-quorum.md	56	python	chapter passed
+docs/51-quorum.md	63	python	chapter passed
+docs/51-quorum.md	69	python	chapter passed
+docs/52-replay.md	7	python	chapter passed
+docs/52-replay.md	21	python	chapter passed
+docs/52-replay.md	29	python	chapter passed
+docs/52-replay.md	36	python	chapter passed
+docs/52-replay.md	43	python	chapter passed
+docs/52-replay.md	51	python	chapter passed
+docs/52-replay.md	57	python	chapter passed
+docs/52-replay.md	64	python	chapter passed
+docs/52-replay.md	71	python	chapter passed
+docs/52-replay.md	78	python	chapter passed
+docs/53-cutover.md	7	python	chapter passed
+docs/53-cutover.md	16	python	chapter passed
+docs/53-cutover.md	30	python	chapter passed
+docs/53-cutover.md	38	python	chapter passed
+docs/53-cutover.md	45	python	chapter passed
+docs/53-cutover.md	52	python	chapter passed
+docs/53-cutover.md	60	python	chapter passed
+docs/53-cutover.md	71	python	chapter passed
+docs/53-cutover.md	77	python	chapter passed
+docs/53-cutover.md	83	python	chapter passed
+docs/54-django.md	7	python	chapter passed
+docs/54-django.md	25	python	chapter passed
+docs/54-django.md	33	python	chapter passed
+docs/54-django.md	53	python	chapter passed
+docs/54-django.md	60	python	chapter passed
+docs/54-django.md	67	python	chapter passed
+docs/54-django.md	73	python	chapter passed
+docs/54-django.md	80	python	chapter passed
+docs/54-django.md	86	python	chapter passed
+docs/54-django.md	93	python	chapter passed
+docs/55-actions.md	7	python	chapter passed
+docs/55-actions.md	25	python	chapter passed
+docs/55-actions.md	45	python	chapter passed
+docs/55-actions.md	51	python	chapter passed
+docs/55-actions.md	58	python	chapter passed
+docs/55-actions.md	69	python	chapter passed
+docs/55-actions.md	76	python	chapter passed
+docs/55-actions.md	84	python	chapter passed
+docs/55-actions.md	90	python	chapter passed
+docs/55-actions.md	97	python	chapter passed
+docs/56-failures.md	7	python	chapter passed
+docs/56-failures.md	18	python	chapter passed
+docs/56-failures.md	29	python	chapter passed
+docs/56-failures.md	36	python	chapter passed
+docs/56-failures.md	43	python	chapter passed
+docs/56-failures.md	52	python	chapter passed
+docs/56-failures.md	61	python	chapter passed
+docs/56-failures.md	67	python	chapter passed
+docs/56-failures.md	73	python	chapter passed
+docs/56-failures.md	79	python	chapter passed
+docs/57-alpha.md	7	python	chapter passed
+docs/57-alpha.md	16	python	chapter passed
+docs/57-alpha.md	23	python	chapter passed
+docs/57-alpha.md	31	python	chapter passed
+docs/57-alpha.md	38	python	chapter passed
+docs/57-alpha.md	46	python	chapter passed
+docs/57-alpha.md	52	python	chapter passed
+docs/57-alpha.md	59	python	chapter passed
+docs/57-alpha.md	66	python	chapter passed
+docs/57-alpha.md	74	python	chapter passed
+docs/59-adoption.md	21	inline	review per command
+docs/60-release.md	7	inline	review per command
+docs/60-release.md	21	inline	review per command
+docs/60-release.md	9	sh	syntax only
+docs/61-comparison.md	9	sh	syntax only
+docs/61-comparison.md	50	sh	syntax only
+docs/61-comparison.md	80	sh	syntax only
+docs/61-comparison.md	91	sh	syntax only
+docs/61-comparison.md	97	sh	syntax only
+docs/61-comparison.md	107	sh	syntax only
+docs/61-comparison.md	121	sh	syntax only
+docs/61-comparison.md	125	sh	syntax only
+docs/legacy.md	7	python	chapter passed
+docs/legacy.md	29	python	chapter passed

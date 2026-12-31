@@ -66,3 +66,27 @@ jobs:
         run: |
           python -c "import psycopg; psycopg.connect('', autocommit=True).execute('CREATE DATABASE boundaries')"
           PGDATABASE=boundaries FLOW_LAB="$RUNNER_TEMP" python pg_boundaries.py
+
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay published receipts and fault cuts
+        run: |
+          export FLOWROOM_PEERS="$(mktemp -d)"
+          sh fwi/prepare.sh
+          . ./fwi/environment.sh
+          python -B -S -m protocol_v1.cross
+          python -B -S -m unittest protocol_v1.native_review
+          for seed in 11 37; do
+            export PYTHONHASHSEED="$seed"
+            sh fwi/run.sh > "$RUNNER_TEMP/replay-$seed.txt"
+            cmp fwi/evidence.txt "$RUNNER_TEMP/replay-$seed.txt"
+            sh protocol_v1/run.sh
+          done
